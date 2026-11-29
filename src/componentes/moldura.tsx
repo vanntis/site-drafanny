@@ -1,0 +1,133 @@
+import { Mail, MapPin, MessageCircle, Scale, UserRound } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { ESCRITORIO, POSTS, REDES } from "@/conteudo/site";
+import { imagem } from "@/lib/imagens";
+import { LINK_ACESSO_ADVOGADO, LINK_AREA_CLIENTE } from "@/lib/painel";
+import { linkWhatsapp } from "@/lib/whatsapp";
+import { IconeRede } from "./icones";
+import { Menu } from "./menu";
+
+export function Monograma({ grande = false }: { grande?: boolean }) {
+  return (
+    <span className={`relative flex items-center justify-center rounded-full border border-dourado/60 ${grande ? "size-20" : "size-10"}`} aria-hidden>
+      <span className={`font-serif tracking-[0.08em] text-dourado ${grande ? "text-3xl" : "text-base"}`}>FO</span>
+      <span className={`absolute flex items-center justify-center rounded-full bg-fundo ${grande ? "-bottom-3 size-6" : "-bottom-2 size-4"}`}>
+        <Scale className={`text-dourado ${grande ? "size-4" : "size-3"}`} strokeWidth={1.5} />
+      </span>
+    </span>
+  );
+}
+
+export function Moldura({ children }: { children: React.ReactNode }) {
+  const whatsapp = linkWhatsapp(ESCRITORIO.whatsapp, "Olá! Vim pelo site e gostaria de falar com a Dra. Fanny.");
+  // Só o "FO" com a balança (o nome já aparece escrito ao lado).
+  const marca = imagem("logo-marca.png");
+  const itens = [
+    { href: "/", rotulo: "Início" },
+    { href: "/sobre", rotulo: "Sobre" },
+    { href: "/areas", rotulo: "Atuação" },
+    ...(POSTS.length ? [{ href: "/blog", rotulo: "Blog" }] : []),
+    { href: "/contato", rotulo: "Contato" },
+  ];
+  const redes = (Object.entries(REDES) as [keyof typeof REDES, string][]).filter(([, url]) => url);
+
+  return (
+    <div className="flex min-h-dvh flex-1 flex-col">
+      <header className="sticky top-0 z-30 border-b border-borda bg-fundo/80 backdrop-blur-md">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-4 sm:px-6">
+          <Link href="/" className="flex items-center gap-3">
+            {marca ? <Image src={marca} alt="" width={720} height={547} className="h-11 w-auto" priority /> : <Monograma />}
+            <span className="leading-tight">
+              <span className="block font-serif text-lg tracking-wide">{ESCRITORIO.nome.toUpperCase()}</span>
+              <span className="block text-[10px] tracking-[0.28em] text-dourado uppercase">{ESCRITORIO.especialidade}</span>
+            </span>
+          </Link>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Menu itens={itens} />
+            {LINK_AREA_CLIENTE && (
+              <a
+                href={LINK_AREA_CLIENTE}
+                className="inline-flex items-center gap-2 rounded-full border border-borda px-4 py-2 text-sm text-texto/90 transition-colors hover:border-dourado/50 hover:text-dourado"
+              >
+                <UserRound className="size-4" /> Área do cliente
+              </a>
+            )}
+            {whatsapp && (
+              <a
+                href={whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden items-center gap-2 rounded-full border border-dourado/50 px-4 py-2 text-sm text-dourado transition-colors hover:bg-dourado hover:text-sobre-dourado md:inline-flex"
+              >
+                <MessageCircle className="size-4" /> {ESCRITORIO.whatsappExibicao}
+              </a>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <main className="flex-1">{children}</main>
+
+      <footer className="faixa border-t border-borda">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-12 text-sm text-suave sm:px-6 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center gap-3">
+            {marca ? <Image src={marca} alt="" width={720} height={547} className="h-12 w-auto" /> : <Monograma />}
+            <div className="leading-tight">
+              <p className="font-serif text-lg text-texto">{ESCRITORIO.nome}</p>
+              <p className="text-xs">
+                {ESCRITORIO.especialidade} · {ESCRITORIO.oab}
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-col gap-2 md:items-center">
+            <p className="flex items-center gap-2">
+              <MapPin className="size-4 text-dourado" /> {ESCRITORIO.endereco}
+            </p>
+            {ESCRITORIO.email && (
+              <a href={`mailto:${ESCRITORIO.email}`} className="flex items-center gap-2 hover:text-dourado">
+                <Mail className="size-4 text-dourado" /> {ESCRITORIO.email}
+              </a>
+            )}
+          </div>
+          <div className="flex flex-col gap-3 md:items-end">
+            {redes.length > 0 && (
+              <div className="flex gap-3">
+                {redes.map(([rede, url]) => {
+                  const I = IconeRede[rede];
+                  return (
+                    <a key={rede} href={url} target="_blank" rel="noopener noreferrer" aria-label={rede} className="text-dourado/80 transition-colors hover:text-dourado">
+                      <I className="size-5" />
+                    </a>
+                  );
+                })}
+              </div>
+            )}
+            <div className="flex gap-4 text-xs">
+              <Link href="/privacidade" className="hover:text-dourado">
+                Política de privacidade
+              </Link>
+              {LINK_ACESSO_ADVOGADO && (
+                <a href={LINK_ACESSO_ADVOGADO} className="hover:text-dourado">
+                  Acesso do advogado
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      {whatsapp && (
+        <a
+          href={whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Falar no WhatsApp"
+          className="fixed right-4 bottom-4 z-40 inline-flex size-14 items-center justify-center rounded-full bg-dourado text-sobre-dourado shadow-lg shadow-black/40 transition-transform hover:scale-105 md:hidden"
+        >
+          <MessageCircle className="size-6" />
+        </a>
+      )}
+    </div>
+  );
+}

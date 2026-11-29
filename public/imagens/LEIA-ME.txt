@@ -1,0 +1,16 @@
+Coloque aqui as imagens do site, com estes nomes exatos:
+
+  fanny.jpg   Foto profissional da Dra. Fanny (retrato vertical, de preferência com fundo escuro ou recortado)
+  logo.png    Logo FO com fundo transparente
+  fundo.jpg   Imagem de fundo da apresentação (ex.: estátua da Justiça, biblioteca escura)
+  sobre.jpg   Foto para a página "Sobre" (opcional; sem ela, usa a fanny.jpg)
+
+Basta colocar o arquivo nesta pasta: ele aparece no site sozinho.
+Tamanho recomendado: até 1 MB por imagem (largura de 1600 a 2000 px).
+Use só imagens com direito de uso (fotos próprias ou de bancos gratuitos como Unsplash e Pexels).
+
+  notebook.jpg  Fundo da chamada final da página inicial (escurecido e desfocado)
+Originais e créditos das fotos do Unsplash: docs\imagens-originais
+
+Importante (Cloudflare): depois de colocar ou trocar uma imagem, publique o site de novo
+(npm run deploy). A imagem só aparece no site publicado depois disso.

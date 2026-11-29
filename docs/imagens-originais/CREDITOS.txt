@@ -1,0 +1,3 @@
+﻿fundo.jpg: foto de Tingey Injury Law Firm no Unsplash (licença Unsplash, uso livre)
+notebook.jpg: foto de Mateus Campos Felipe no Unsplash (licença Unsplash, uso livre)
+Os originais em alta resolução ficam nesta pasta; o site usa versões reduzidas em public/imagens.

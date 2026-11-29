@@ -1,0 +1,13 @@
+{
+  // Configuração do Cloudflare para o site da Dra. Fanny.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "site-fanny-oliveira",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-15",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": { "enabled": true }
+}
