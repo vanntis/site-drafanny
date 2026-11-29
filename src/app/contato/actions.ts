@@ -4,8 +4,9 @@ import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { z } from "zod";
 import { ESCRITORIO } from "@/conteudo/site";
+import { linkWhatsapp } from "@/lib/whatsapp";
 
-export type EstadoContato = { ok?: boolean; erro?: string; erros?: Record<string, string>; valores?: Record<string, string> };
+export type EstadoContato = { ok?: boolean; whatsapp?: string; erro?: string; erros?: Record<string, string>; valores?: Record<string, string> };
 
 const schema = z
   .object({
@@ -80,10 +81,20 @@ async function enviarEmail(d: Dados): Promise<"ok" | "falhou" | "desligado"> {
   }
 }
 
-/** Canal 2 (opcional): painel do escritório, se houver assinatura. */
+/**
+ * Endereço que recebe os contatos no painel. Por padrão é o painel Vanntis;
+ * PAINEL_URL pode trocar (aceita só o domínio ou o endereço completo).
+ */
+function enderecoPainel() {
+  const base = (process.env.PAINEL_URL?.trim() || "https://painel.vanntis.com.br").replace(/\/+$/, "");
+  if (!/^https:\/\//.test(base)) return null;
+  return /\/api\/v1\/contatos$/.test(base) ? base : `${base}/api/v1/contatos`;
+}
+
+/** Canal 2 (opcional): painel do escritório. Liga sozinho quando PAINEL_CHAVE existe. */
 async function enviarPainel(d: Dados, ipHash: string): Promise<"ok" | "falhou" | "desligado"> {
-  const url = process.env.PAINEL_URL;
-  const chave = process.env.PAINEL_CHAVE;
+  const url = enderecoPainel();
+  const chave = process.env.PAINEL_CHAVE?.trim();
   if (!url || !chave) return "desligado";
   try {
     const r = await fetch(url, {
@@ -97,6 +108,19 @@ async function enviarPainel(d: Dados, ipHash: string): Promise<"ok" | "falhou" |
   } catch {
     return "falhou";
   }
+}
+
+/** Link do WhatsApp do escritório com um resumo do que a pessoa escreveu. */
+function mensagemWhatsapp(d: Dados) {
+  const resumo = d.resumo.length > 400 ? `${d.resumo.slice(0, 400).trimEnd()}…` : d.resumo;
+  const texto = [
+    `Olá, Dra. ${ESCRITORIO.nome.split(" ")[0]}! Sou ${d.nome} e acabei de enviar meu contato pelo site.`,
+    d.area ? `Assunto: ${d.area}.` : "",
+    resumo ? `Resumo: ${resumo}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  return linkWhatsapp(ESCRITORIO.whatsapp, texto);
 }
 
 /**
@@ -123,10 +147,13 @@ export async function enviarContato(_: EstadoContato, fd: FormData): Promise<Est
   if (passouDoLimite(ip)) return { erro: "Recebemos vários envios seguidos. Tente mais tarde ou chame no WhatsApp.", valores };
   const ipHash = createHash("sha256").update(`${process.env.IP_SAL ?? "site"}:${ip}`).digest("hex");
 
+  // Primeiro registra (painel e/ou e-mail); depois a pessoa segue para o WhatsApp.
   const [email, painel] = await Promise.all([enviarEmail(p.data), enviarPainel(p.data, ipHash)]);
-  if (email === "ok" || painel === "ok") return { ok: true };
+  const whatsapp = mensagemWhatsapp(p.data) ?? undefined;
+  if (email === "ok" || painel === "ok") return { ok: true, whatsapp };
+  if (whatsapp) return { ok: true, whatsapp }; // não registrou, mas o WhatsApp ainda leva a mensagem
   if (email === "desligado" && painel === "desligado") {
-    return { erro: "O formulário ainda não está ativo. Por favor, fale pelo WhatsApp ou telefone.", valores };
+    return { erro: "O formulário ainda não está ativo. Por favor, fale pelo telefone.", valores };
   }
   return { erro: "Não foi possível enviar agora. Tente de novo em instantes.", valores };
 }

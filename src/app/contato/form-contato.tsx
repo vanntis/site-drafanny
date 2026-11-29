@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
+import { Loader2, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { useActionState, useEffect, useRef } from "react";
 import { AREAS } from "@/conteudo/site";
@@ -24,17 +24,39 @@ function Erro({ texto }: { texto?: string }) {
 export function FormContato() {
   const [estado, acao, pendente] = useActionState<EstadoContato, FormData>(enviarContato, {});
   const tempo = useRef<HTMLInputElement>(null);
+  const sucesso = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (tempo.current && !tempo.current.value) tempo.current.value = String(Date.now());
   }, []);
+  // Depois de registrar, leva a pessoa ao WhatsApp na mesma aba (não é bloqueado
+  // como pop-up; no celular abre o aplicativo). O botão abaixo fica de reserva.
+  useEffect(() => {
+    if (!estado.ok) return;
+    sucesso.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (!estado.whatsapp) return;
+    const t = setTimeout(() => window.location.assign(estado.whatsapp!), 1500);
+    return () => clearTimeout(t);
+  }, [estado.ok, estado.whatsapp]);
   const v = estado.valores ?? {};
   const e = estado.erros ?? {};
 
   if (estado.ok) {
     return (
-      <div className="py-10 text-center">
+      <div ref={sucesso} className="py-10 text-center">
         <p className="font-serif text-3xl">Mensagem recebida.</p>
-        <p className="mt-3 text-sm text-suave">Ela será lida com atenção, e o retorno vem pelo contato informado.</p>
+        {estado.whatsapp ? (
+          <>
+            <p className="mt-3 text-sm text-suave">Abrindo o WhatsApp para você conversar direto com a Dra. Fanny…</p>
+            <a
+              href={estado.whatsapp}
+              className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-dourado px-6 text-[15px] font-medium text-sobre-dourado transition-colors hover:bg-dourado/90"
+            >
+              <MessageCircle className="size-4" /> Abrir o WhatsApp
+            </a>
+          </>
+        ) : (
+          <p className="mt-3 text-sm text-suave">Ela será lida com atenção, e o retorno vem pelo contato informado.</p>
+        )}
       </div>
     );
   }
@@ -104,8 +126,9 @@ export function FormContato() {
         className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-dourado text-[15px] font-medium tracking-wide text-sobre-dourado transition-colors hover:bg-dourado/90 disabled:opacity-60"
       >
         {pendente && <Loader2 className="size-4 animate-spin" />}
-        Enviar mensagem
+        Enviar e falar no WhatsApp
       </button>
+      <p className="text-center text-xs text-suave">Seu contato fica registrado e o WhatsApp abre em seguida, já com a mensagem pronta.</p>
     </form>
   );
 }

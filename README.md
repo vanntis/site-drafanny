@@ -11,8 +11,10 @@ painel, o formulário de contato também envia para lá.
 
 1. **E-mail** (sempre): defina `RESEND_API_KEY` e `EMAIL_DESTINO` no `.env.local`.
 2. **Painel** (só com assinatura): no painel admin, em "Integração com o site", gere a chave e
-   copie `PAINEL_URL` e `PAINEL_CHAVE`. Se a assinatura for suspensa, o painel recusa e o
-   e-mail continua chegando normalmente.
+   copie `PAINEL_CHAVE` (o `PAINEL_URL` já vem com o painel Vanntis como padrão). Se a
+   assinatura for suspensa, o painel recusa e o e-mail continua chegando normalmente.
+3. **WhatsApp** (sempre): depois de registrar, o site abre o WhatsApp do escritório com a
+   mensagem da pessoa já escrita (nome, área e resumo).
 
 Proteções: campo-isca, tempo mínimo de envio, limite por IP e aceite obrigatório da política de privacidade.
 

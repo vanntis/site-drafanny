@@ -55,6 +55,19 @@ No final aparece um endereço terminado em `.workers.dev`. Abra para conferir.
    (o Google mostra um código para colocar no DNS do Cloudflare).
 2. No menu **Sitemaps**, digite `sitemap.xml` e clique em **Enviar**.
 
+## 8. Ligar o formulário ao painel (contatos caem em "Contatos")
+
+1. No painel (painel.vanntis.com.br), entre como administrador, abra o escritório da Dra. Fanny
+   e, em **Integração com o site**, clique em **Gerar nova chave**. Copie a linha `PAINEL_CHAVE`.
+   Não mande essa chave para ninguém.
+2. No painel do Cloudflare: **Workers & Pages** > **site-fanny-oliveira** > **Settings** >
+   **Variables and Secrets** > **Add**. Tipo: **Secret**. Nome: `PAINEL_CHAVE`. Valor: a chave.
+   Clique em **Deploy** (ou **Save**).
+3. Rode `npm run deploy` (passo 5) para o site novo ir ao ar.
+
+Para testar: envie uma mensagem pelo formulário do site. Ela aparece em **Contatos** no painel
+e o WhatsApp abre com a mensagem pronta.
+
 ## Sempre que mudar algo no site
 
 Textos, imagens ou qualquer outra coisa: rode `npm run deploy` de novo. Uma imagem nova
