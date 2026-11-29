@@ -1,11 +1,12 @@
 /**
- * Ligação OPCIONAL com o painel (assinatura). Sem NEXT_PUBLIC_PAINEL_URL no
- * .env.local, os botões "Área do cliente" e "Acesso do advogado" somem e o
- * site continua funcionando normalmente.
- *   NEXT_PUBLIC_PAINEL_URL=https://painel.seudominio.com.br
+ * Ligação com o painel Vanntis (botões "Área do cliente" e "Acesso do advogado").
+ * Por padrão aponta para https://painel.vanntis.com.br. Para trocar, use no
+ * .env.local:
+ *   NEXT_PUBLIC_PAINEL_URL=https://outro-endereco.com.br   (ou "desligado" para esconder os botões)
  *   NEXT_PUBLIC_PAINEL_ESCRITORIO=<endereço do escritório no painel>  (opcional: mostra o logo/cores dela na tela de entrada)
  */
-const base = (process.env.NEXT_PUBLIC_PAINEL_URL ?? "").replace(/\/+$/, "");
+const PAINEL_PADRAO = "https://painel.vanntis.com.br";
+const base = (process.env.NEXT_PUBLIC_PAINEL_URL?.trim() || PAINEL_PADRAO).replace(/\/+$/, "");
 const escritorio = process.env.NEXT_PUBLIC_PAINEL_ESCRITORIO ?? "";
 const sufixo = escritorio ? `?escritorio=${encodeURIComponent(escritorio)}` : "";
 
