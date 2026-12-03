@@ -5,6 +5,7 @@ import { ESCRITORIO, POSTS, REDES } from "@/conteudo/site";
 import { imagem } from "@/lib/imagens";
 import { LINK_ACESSO_ADVOGADO, LINK_AREA_CLIENTE } from "@/lib/painel";
 import { linkWhatsapp } from "@/lib/whatsapp";
+import { CreditoVanntis } from "./credito-vanntis";
 import { IconeRede } from "./icones";
 import { Menu } from "./menu";
 
@@ -113,6 +114,14 @@ export function Moldura({ children }: { children: React.ReactNode }) {
                 </a>
               )}
             </div>
+          </div>
+        </div>
+        <div className="border-t border-borda/70">
+          <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-3 px-4 pt-5 pb-24 text-[11px] text-suave/80 sm:px-6 md:flex-row md:justify-between md:pb-5">
+            <p>
+              © {new Date().getFullYear()} {ESCRITORIO.nome}. Todos os direitos reservados.
+            </p>
+            <CreditoVanntis />
           </div>
         </div>
       </footer>
