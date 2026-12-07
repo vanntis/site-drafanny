@@ -66,7 +66,7 @@ export function Moldura({ children }: { children: React.ReactNode }) {
                 href={whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden items-center gap-2 rounded-full border border-dourado/50 px-4 py-2 text-sm text-dourado transition-colors hover:bg-dourado hover:text-sobre-dourado md:inline-flex"
+                className="hidden items-center gap-2 rounded-full border border-dourado/50 px-4 py-2 text-sm text-dourado transition-colors hover:bg-dourado hover:text-sobre-dourado focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dourado md:inline-flex"
               >
                 <IconeWhatsapp className="size-4" /> {ESCRITORIO.whatsappExibicao}
               </a>
@@ -141,7 +141,7 @@ export function Moldura({ children }: { children: React.ReactNode }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Falar no WhatsApp"
-          className="group fixed right-4 bottom-4 z-40 inline-flex size-14 items-center justify-center gap-2 rounded-full bg-dourado text-sobre-dourado shadow-lg shadow-black/40 ring-1 ring-black/10 transition-all hover:bg-[#d2b47a] md:right-6 md:bottom-6 md:h-14 md:w-auto md:px-6"
+          className="group fixed right-4 bottom-4 z-40 inline-flex size-14 items-center justify-center gap-2 rounded-full bg-dourado text-sobre-dourado shadow-lg shadow-black/40 ring-1 ring-black/10 transition-all hover:bg-[#d2b47a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dourado md:right-6 md:bottom-6 md:h-14 md:w-auto md:px-6"
         >
           <IconeWhatsapp className="size-6 md:size-5" />
           <span className="hidden text-sm font-medium md:inline">Fale no WhatsApp</span>
