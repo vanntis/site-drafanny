@@ -18,8 +18,9 @@ function Rotulo({ htmlFor, children }: { htmlFor: string; children: React.ReactN
   );
 }
 
+// role="alert": o leitor de tela anuncia o erro assim que ele aparece.
 function Erro({ texto }: { texto?: string }) {
-  return texto ? <p className="text-xs text-erro">{texto}</p> : null;
+  return texto ? <p role="alert" className="text-xs text-erro">{texto}</p> : null;
 }
 
 export function FormContato() {
@@ -33,7 +34,8 @@ export function FormContato() {
   // como pop-up; no celular abre o aplicativo). O botão abaixo fica de reserva.
   useEffect(() => {
     if (!estado.ok) return;
-    sucesso.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sucesso.current?.scrollIntoView({ behavior: reduzMovimento ? "auto" : "smooth", block: "center" });
     if (!estado.whatsapp) return;
     const t = setTimeout(() => window.location.assign(estado.whatsapp!), 1500);
     return () => clearTimeout(t);
@@ -120,7 +122,7 @@ export function FormContato() {
       </label>
       <Erro texto={e.aceite} />
 
-      {estado.erro && <p className="rounded-lg border border-erro/30 bg-erro/10 px-3 py-2 text-sm text-erro">{estado.erro}</p>}
+      {estado.erro && <p role="alert" className="rounded-lg border border-erro/30 bg-erro/10 px-3 py-2 text-sm text-erro">{estado.erro}</p>}
 
       <button
         type="submit"
