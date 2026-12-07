@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import Link from "next/link";
 import { Secao } from "@/componentes/blocos";
 import { POSTS } from "@/conteudo/site";
 import { formatarData } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Blog" };
+export const metadata: Metadata = metaPagina({ titulo: "Blog", descricao: "Artigos sobre Direito Criminal e processo penal, em linguagem simples.", caminho: "/blog" });
 
 export default function Blog() {
   return (

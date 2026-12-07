@@ -1,6 +1,7 @@
 "use client";
 
-import { Loader2, MessageCircle } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { IconeWhatsapp } from "@/componentes/icones";
 import Link from "next/link";
 import { useActionState, useEffect, useRef } from "react";
 import { AREAS } from "@/conteudo/site";
@@ -51,7 +52,7 @@ export function FormContato() {
               href={estado.whatsapp}
               className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-dourado px-6 text-[15px] font-medium text-sobre-dourado transition-colors hover:bg-dourado/90"
             >
-              <MessageCircle className="size-4" /> Abrir o WhatsApp
+              <IconeWhatsapp className="size-4" /> Abrir o WhatsApp
             </a>
           </>
         ) : (

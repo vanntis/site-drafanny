@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Divisor, Paragrafos, Secao } from "@/componentes/blocos";
 import { POSTS } from "@/conteudo/site";
+import { metaPagina } from "@/lib/seo";
 import { formatarData } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -12,7 +13,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const post = POSTS.find((p) => p.slug === slug);
-  return { title: post?.titulo ?? "Blog", description: post?.resumo };
+  if (!post) return { title: "Blog" };
+  return metaPagina({ titulo: post.titulo, descricao: post.resumo, caminho: `/blog/${post.slug}` });
 }
 
 export default async function Artigo({ params }: PageProps<"/blog/[slug]">) {

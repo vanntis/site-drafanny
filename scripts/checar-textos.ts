@@ -13,7 +13,7 @@ const textos: [string, string][] = [
   ["Sobre (resumo)", SOBRE_RESUMO],
   ["Sobre", SOBRE],
   ...DIFERENCIAIS.map((d): [string, string] => [`Diferencial: ${d.titulo}`, d.titulo]),
-  ...AREAS.map((a): [string, string] => [`Área: ${a.titulo}`, `${a.titulo} ${a.texto}`]),
+  ...AREAS.map((a): [string, string] => [`Área: ${a.titulo}`, [a.titulo, a.texto, a.descricao, a.conteudo, ...a.atuacao].join("\n")]),
   ...POSTS.map((p): [string, string] => [`Blog: ${p.titulo}`, `${p.titulo}\n${p.resumo}\n${p.conteudo}`]),
 ];
 
