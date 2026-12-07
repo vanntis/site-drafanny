@@ -70,7 +70,7 @@ export function MenuCelular({ itens, areaCliente, whatsapp, whatsappExibicao }: 
         aria-expanded={aberto}
         aria-controls="menu-celular"
         aria-label={aberto ? "Fechar menu" : "Abrir menu"}
-        className="-mr-2 inline-flex size-11 items-center justify-center rounded-full text-texto transition-colors hover:text-dourado"
+        className="-mr-2 inline-flex size-11 items-center justify-center rounded-full text-texto transition-colors hover:text-dourado focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dourado"
       >
         {aberto ? <X className="size-6" /> : <IconeMenu className="size-6" />}
       </button>
