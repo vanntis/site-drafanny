@@ -104,6 +104,7 @@ export default function Inicio() {
                   href={whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-medicao="whatsapp-inicio"
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-dourado px-6 text-sm font-medium tracking-wide text-sobre-dourado transition-colors hover:bg-dourado/90"
                 >
                   <IconeWhatsapp className="size-4" /> Falar no WhatsApp
@@ -183,11 +184,11 @@ export default function Inicio() {
           <p className="max-w-lg text-suave">Conte o que aconteceu. As informações são tratadas com sigilo profissional.</p>
           <div className="flex flex-wrap justify-center gap-3">
             {whatsapp && (
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-xl bg-dourado px-6 text-sm font-medium text-sobre-dourado transition-colors hover:bg-dourado/90">
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" data-medicao="whatsapp-final" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-dourado px-6 text-sm font-medium text-sobre-dourado transition-colors hover:bg-dourado/90">
                 <IconeWhatsapp className="size-4" /> {ESCRITORIO.whatsappExibicao}
               </a>
             )}
-            <Link href="/contato" className="inline-flex h-12 items-center gap-2 rounded-xl border border-borda px-6 text-sm transition-colors hover:border-dourado/50">
+            <Link href="/contato" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-borda px-6 text-sm transition-colors hover:border-dourado/50">
               Formulário de contato
             </Link>
           </div>
