@@ -1,12 +1,11 @@
 import type { MetadataRoute } from "next";
+import { SITE } from "@/lib/seo";
 
 /**
  * Gera o /robots.txt do site. Libera o site público para o Google e bloqueia
  * qualquer endereço de painel, portal do cliente, login ou API, por segurança.
  * (O painel fica em outro endereço e já pede ao Google para não indexá-lo.)
  */
-const SITE = "https://fannyoliveiradv.com.br";
-
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
