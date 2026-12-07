@@ -52,6 +52,7 @@ export function FormContato() {
             <p className="mt-3 text-sm text-suave">Abrindo o WhatsApp para você conversar direto com a Dra. Fanny…</p>
             <a
               href={estado.whatsapp}
+              data-medicao="whatsapp-formulario"
               className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-dourado px-6 text-[15px] font-medium text-sobre-dourado transition-colors hover:bg-dourado/90"
             >
               <IconeWhatsapp className="size-4" /> Abrir o WhatsApp
