@@ -110,8 +110,8 @@ export async function enviarContato(_: EstadoContato, fd: FormData): Promise<Est
   const ipHash = createHash("sha256").update(`${process.env.IP_SAL ?? "site"}:${ip}`).digest("hex");
 
   // Primeiro registra (painel e/ou e-mail); depois a pessoa segue para o WhatsApp.
-  const [email, painel] = await Promise.all([enviarEmail(p.data), enviarPainel(p.data, ipHash)]);
-  const whatsapp = mensagemWhatsapp(p.data) ?? undefined;
+  const [email, painel] = await Promise.all([enviarEmail(p.dados), enviarPainel(p.dados, ipHash)]);
+  const whatsapp = mensagemWhatsapp(p.dados) ?? undefined;
   if (email === "ok" || painel === "ok") return { ok: true, whatsapp };
   if (whatsapp) return { ok: true, whatsapp }; // não registrou, mas o WhatsApp ainda leva a mensagem
   if (email === "desligado" && painel === "desligado") {
