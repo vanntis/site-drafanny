@@ -2,30 +2,10 @@
 
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
-import { z } from "zod";
 import { ESCRITORIO } from "@/conteudo/site";
-import { linkWhatsapp } from "@/lib/whatsapp";
+import { envioSuspeito, mensagemWhatsapp, validarContato, type DadosContato } from "@/lib/contato-validacao";
 
 export type EstadoContato = { ok?: boolean; whatsapp?: string; erro?: string; erros?: Record<string, string>; valores?: Record<string, string> };
-
-const schema = z
-  .object({
-    nome: z.string().trim().min(2, "Informe seu nome.").max(120),
-    telefone: z.string().trim().max(30),
-    email: z
-      .string()
-      .trim()
-      .toLowerCase()
-      .max(160)
-      .refine((v) => v === "" || z.email().safeParse(v).success, "E-mail inválido."),
-    area: z.string().trim().max(60),
-    resumo: z.string().trim().max(2000, "Resuma em até 2.000 caracteres."),
-    aceite: z.literal("on", { message: "É preciso aceitar a política de privacidade." }),
-  })
-  .refine((d) => d.telefone.replace(/\D/g, "").length >= 10 || d.email !== "", {
-    path: ["telefone"],
-    message: "Informe um telefone com DDD ou um e-mail para retorno.",
-  });
 
 // Limite simples por IP (3 por hora), guardado na memória do servidor. No
 // Cloudflare essa memória é reiniciada com frequência, então o limite é só uma
@@ -42,10 +22,8 @@ function passouDoLimite(ip: string) {
   return false;
 }
 
-type Dados = z.infer<typeof schema>;
-
 /** Canal 1: e-mail para a advogada (Resend). Funciona sem painel. */
-async function enviarEmail(d: Dados): Promise<"ok" | "falhou" | "desligado"> {
+async function enviarEmail(d: DadosContato): Promise<"ok" | "falhou" | "desligado"> {
   const chave = process.env.RESEND_API_KEY;
   const para = process.env.EMAIL_DESTINO;
   if (!chave || !para) return "desligado";
@@ -92,7 +70,7 @@ function enderecoPainel() {
 }
 
 /** Canal 2 (opcional): painel do escritório. Liga sozinho quando PAINEL_CHAVE existe. */
-async function enviarPainel(d: Dados, ipHash: string): Promise<"ok" | "falhou" | "desligado"> {
+async function enviarPainel(d: DadosContato, ipHash: string): Promise<"ok" | "falhou" | "desligado"> {
   const url = enderecoPainel();
   const chave = process.env.PAINEL_CHAVE?.trim();
   if (!url || !chave) return "desligado";
@@ -110,36 +88,20 @@ async function enviarPainel(d: Dados, ipHash: string): Promise<"ok" | "falhou" |
   }
 }
 
-/** Link do WhatsApp do escritório com um resumo do que a pessoa escreveu. */
-function mensagemWhatsapp(d: Dados) {
-  const resumo = d.resumo.length > 400 ? `${d.resumo.slice(0, 400).trimEnd()}…` : d.resumo;
-  const texto = [
-    `Olá, Dra. ${ESCRITORIO.nome.split(" ")[0]}! Sou ${d.nome} e acabei de enviar meu contato pelo site.`,
-    d.area ? `Assunto: ${d.area}.` : "",
-    resumo ? `Resumo: ${resumo}` : "",
-  ]
-    .filter(Boolean)
-    .join("\n");
-  return linkWhatsapp(ESCRITORIO.whatsapp, texto);
-}
-
 /**
  * Formulário de contato. Proteções contra spam: campo-isca invisível,
  * tempo mínimo de 3 s e limite por IP. O IP nunca é guardado nem enviado puro.
+ * (Validação e mensagem do WhatsApp vivem em src/lib/contato-validacao.ts,
+ * com testes em tests/contato.test.ts.)
  */
 export async function enviarContato(_: EstadoContato, fd: FormData): Promise<EstadoContato> {
   const valores = Object.fromEntries(["nome", "telefone", "email", "area", "resumo", "t"].map((k) => [k, String(fd.get(k) ?? "")]));
 
-  if (String(fd.get("website") ?? "") !== "") return { ok: true };
-  const aberto = Number(valores.t);
-  if (!aberto || Date.now() - aberto < 3000) return { ok: true };
+  // Robô (campo-isca preenchido ou envio rápido demais): finge que deu certo.
+  if (envioSuspeito({ website: String(fd.get("website") ?? ""), t: valores.t })) return { ok: true };
 
-  const p = schema.safeParse({ ...valores, aceite: fd.get("aceite") ?? undefined });
-  if (!p.success) {
-    const erros: Record<string, string> = {};
-    for (const i of p.error.issues) erros[String(i.path[0])] ??= i.message;
-    return { erros, valores };
-  }
+  const p = validarContato({ ...valores, aceite: fd.get("aceite") ?? undefined });
+  if (!p.ok) return { erros: p.erros, valores };
 
   const h = await headers();
   // No Cloudflare, o IP real do visitante vem em "cf-connecting-ip".
@@ -148,8 +110,8 @@ export async function enviarContato(_: EstadoContato, fd: FormData): Promise<Est
   const ipHash = createHash("sha256").update(`${process.env.IP_SAL ?? "site"}:${ip}`).digest("hex");
 
   // Primeiro registra (painel e/ou e-mail); depois a pessoa segue para o WhatsApp.
-  const [email, painel] = await Promise.all([enviarEmail(p.data), enviarPainel(p.data, ipHash)]);
-  const whatsapp = mensagemWhatsapp(p.data) ?? undefined;
+  const [email, painel] = await Promise.all([enviarEmail(p.dados), enviarPainel(p.dados, ipHash)]);
+  const whatsapp = mensagemWhatsapp(p.dados) ?? undefined;
   if (email === "ok" || painel === "ok") return { ok: true, whatsapp };
   if (whatsapp) return { ok: true, whatsapp }; // não registrou, mas o WhatsApp ainda leva a mensagem
   if (email === "desligado" && painel === "desligado") {
