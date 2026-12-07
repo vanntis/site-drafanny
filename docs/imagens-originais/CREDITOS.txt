@@ -1,3 +1,9 @@
-﻿fundo.jpg: foto de Tingey Injury Law Firm no Unsplash (licença Unsplash, uso livre)
+fundo.jpg: foto de Tingey Injury Law Firm no Unsplash (licença Unsplash, uso livre)
 notebook.jpg: foto de Mateus Campos Felipe no Unsplash (licença Unsplash, uso livre)
 Os originais em alta resolução ficam nesta pasta; o site usa versões reduzidas em public/imagens.
+
+Nota (2026-12-07): os arquivos originais do Unsplash em alta resolução
+(mateus-campos-felipe-*.jpg e tingey-injury-law-firm-*.jpg, ~9 MB) foram
+removidos do repositório para aliviar o clone — são fotos de licença livre e
+podem ser baixadas de novo no Unsplash quando preciso. As versões usadas pelo
+site continuam em docs/imagens-originais/site/ e em public/imagens/.
