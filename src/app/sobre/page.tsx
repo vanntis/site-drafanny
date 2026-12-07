@@ -1,14 +1,18 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { Divisor, Paragrafos, Secao } from "@/componentes/blocos";
 import { Icone } from "@/componentes/icones";
 import { DIFERENCIAIS, ESCRITORIO, SOBRE } from "@/conteudo/site";
 import { imagem } from "@/lib/imagens";
+import { metaPagina, REGIAO } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Sobre" };
+export const metadata = metaPagina({
+  titulo: `Sobre a ${ESCRITORIO.especialidade}`,
+  descricao: `${ESCRITORIO.nomeCompleto}, ${ESCRITORIO.especialidade.toLowerCase()} no ${REGIAO}, ${ESCRITORIO.oab}. Atuação em todas as fases da persecução penal.`,
+  caminho: "/sobre",
+});
 
 export default function Sobre() {
-  const foto = imagem("sobre.jpg") ?? imagem("fanny.png") ?? imagem("fanny.jpg");
+  const foto = imagem("sobre.webp", "sobre.jpg", "fanny.webp", "fanny.png", "fanny.jpg");
   return (
     <Secao className="py-20">
       <div className={`grid gap-14 ${foto ? "md:grid-cols-[1fr_0.8fr]" : ""}`}>

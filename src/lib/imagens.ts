@@ -11,6 +11,9 @@ import disponiveis from "./imagens-disponiveis.json";
  */
 const existentes = new Set<string>(disponiveis);
 
-export function imagem(nome: string): string | null {
-  return existentes.has(nome) ? `/imagens/${nome}` : null;
+export function imagem(...nomes: string[]): string | null {
+  // Aceita vários nomes: devolve o primeiro que existir (ex.: a versão .webp
+  // leve primeiro e, se não houver, a .png/.jpg).
+  const nome = nomes.find((n) => existentes.has(n));
+  return nome ? `/imagens/${nome}` : null;
 }

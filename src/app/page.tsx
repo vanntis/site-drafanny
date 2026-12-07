@@ -1,8 +1,8 @@
-import { ArrowRight, ChevronRight, Clock, Landmark, MessageCircle } from "lucide-react";
+import { ArrowRight, ChevronRight, Clock, Landmark } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Secao } from "@/componentes/blocos";
-import { Icone } from "@/componentes/icones";
+import { Icone, IconeWhatsapp } from "@/componentes/icones";
 import { Monograma } from "@/componentes/moldura";
 import { AREAS, DIFERENCIAIS, ESCRITORIO, INICIO, SOBRE_RESUMO } from "@/conteudo/site";
 import { imagem } from "@/lib/imagens";
@@ -22,10 +22,10 @@ function Titulo({ sobre, children }: { sobre?: string; children: React.ReactNode
 }
 
 export default function Inicio() {
-  const retrato = imagem("fanny.png") ?? imagem("fanny.jpg");
-  const fundo = imagem("fundo.jpg");
-  const logo = imagem("logo.png");
-  const notebook = imagem("notebook.jpg");
+  const retrato = imagem("fanny.webp", "fanny.png", "fanny.jpg");
+  const fundo = imagem("fundo.webp", "fundo.jpg");
+  const logo = imagem("logo.webp", "logo.png");
+  const notebook = imagem("notebook.webp", "notebook.jpg");
   const whatsapp = linkWhatsapp(ESCRITORIO.whatsapp, "Olá! Vim pelo site e gostaria de falar com a Dra. Fanny.");
 
   return (
@@ -47,9 +47,9 @@ export default function Inicio() {
             <div className="absolute inset-0 bg-gradient-to-t from-fundo via-transparent to-fundo/60" />
           </div>
         )}
-        <div className="relative mx-auto grid w-full max-w-6xl items-end gap-10 px-4 pt-12 sm:px-6 md:grid-cols-[0.85fr_1.15fr] md:pt-16">
+        <div className="relative mx-auto grid w-full max-w-6xl items-end gap-10 px-4 pt-8 sm:px-6 md:grid-cols-[0.85fr_1.15fr] md:pt-16">
           {/* Foto */}
-          <div className="relative mx-auto aspect-[3/5] w-full max-w-sm md:max-w-md">
+          <div className="relative order-2 mx-auto aspect-[3/5] w-full max-w-[15rem] sm:max-w-sm md:order-1 md:max-w-md">
             {retrato ? (
               <div className="absolute inset-0 overflow-hidden rounded-t-[10rem] border border-b-0 border-dourado/30 [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
                 <Image src={retrato} alt={ESCRITORIO.nomeCompleto} fill priority className="object-cover object-[50%_0%] [filter:brightness(0.92)_contrast(1.05)]" sizes="(min-width: 768px) 40vw, 90vw" />
@@ -66,11 +66,12 @@ export default function Inicio() {
           </div>
 
           {/* Texto */}
-          <div className="pb-14 text-center md:pb-24">
+          <div className="order-1 text-center md:order-2 md:pb-24">
             {logo ? (
               // O logo já traz o nome e "Advogada": ele é o título da página.
               <h1 className="flex justify-center">
-                <Image src={logo} alt={`${ESCRITORIO.nome}, ${ESCRITORIO.especialidade}`} width={1364} height={761} priority className="h-auto w-full max-w-md" />
+                <Image src={logo} alt={`${ESCRITORIO.nome}, ${ESCRITORIO.especialidade}`} width={900} height={502} priority className="h-auto w-full max-w-[17rem] sm:max-w-md" />
+                <span className="sr-only"> no {ESCRITORIO.bairro}/{ESCRITORIO.uf}</span>
               </h1>
             ) : (
               <>
@@ -85,30 +86,30 @@ export default function Inicio() {
                 </div>
               </>
             )}
-            <p className="mx-auto mt-8 max-w-lg font-serif text-2xl leading-snug text-texto/90 italic">{INICIO.chamada}</p>
+            <p className="mx-auto mt-6 max-w-lg font-serif text-xl leading-snug text-texto/90 italic sm:mt-8 sm:text-2xl">{INICIO.chamada}</p>
 
-            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:items-stretch">
-              <span className="inline-flex items-center gap-2 rounded-xl border border-dourado/40 bg-dourado/5 px-4 py-3 text-sm whitespace-nowrap text-dourado">
+            <div className="mt-6 flex flex-col items-center justify-center gap-4 sm:mt-10 sm:flex-row sm:items-stretch">
+              <span className="inline-flex items-center gap-2 rounded-xl border border-dourado/40 bg-dourado/5 px-4 py-2 text-xs whitespace-nowrap sm:py-3 sm:text-sm text-dourado">
                 <Clock className="size-4" /> {INICIO.selo}
               </span>
-              <span className="inline-flex max-w-xs items-center gap-3 text-left text-xs leading-relaxed text-suave sm:border-l sm:border-borda sm:pl-4">
+              <span className="hidden max-w-xs items-center gap-3 text-left text-xs leading-relaxed text-suave sm:inline-flex sm:border-l sm:border-borda sm:pl-4">
                 <Landmark className="size-5 shrink-0 text-dourado" strokeWidth={1.4} />
                 Atuação em delegacia, audiência de custódia, inquérito, processo e Tribunal do Júri.
               </span>
             </div>
 
-            <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:mt-10 sm:flex-row sm:flex-wrap">
               {whatsapp && (
                 <a
                   href={whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center gap-2 rounded-xl bg-dourado px-6 text-sm font-medium tracking-wide text-sobre-dourado transition-colors hover:bg-dourado/90"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-dourado px-6 text-sm font-medium tracking-wide text-sobre-dourado transition-colors hover:bg-dourado/90"
                 >
-                  <MessageCircle className="size-4" /> Falar no WhatsApp
+                  <IconeWhatsapp className="size-4" /> Falar no WhatsApp
                 </a>
               )}
-              <Link href="/contato" className="inline-flex h-12 items-center gap-2 rounded-xl border border-borda px-6 text-sm transition-colors hover:border-dourado/50">
+              <Link href="/contato" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-borda px-6 text-sm transition-colors hover:border-dourado/50">
                 Enviar mensagem <ArrowRight className="size-4" />
               </Link>
             </div>
@@ -123,11 +124,11 @@ export default function Inicio() {
           <Titulo sobre="no Direito Criminal">Áreas de Atuação</Titulo>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {AREAS.map((a) => (
-              <div key={a.titulo} className="rounded-2xl border border-borda bg-cartao/70 p-6 transition-colors hover:border-dourado/40">
+              <Link key={a.slug} href={`/areas/${a.slug}`} className="group rounded-2xl border border-borda bg-cartao/70 p-6 transition-colors hover:border-dourado/40">
                 <Icone nome={a.icone} className="size-8 text-dourado" />
-                <p className="mt-5 font-serif text-xl">{a.titulo}</p>
+                <h3 className="mt-5 font-serif text-xl transition-colors group-hover:text-dourado">{a.titulo}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-suave">{a.texto}</p>
-              </div>
+              </Link>
             ))}
             <Link href="/contato" className="flex flex-col justify-between rounded-2xl border border-dourado/30 bg-dourado/5 p-6 transition-colors hover:border-dourado/60">
               <p className="font-serif text-xl text-dourado">Não encontrou o seu caso?</p>
@@ -151,7 +152,7 @@ export default function Inicio() {
               href="/sobre"
               className="mt-8 inline-flex h-11 items-center gap-2 rounded-full border border-dourado/50 px-6 text-sm text-dourado transition-colors hover:bg-dourado hover:text-sobre-dourado"
             >
-              Conheça minha trajetória <ChevronRight className="size-4" />
+              Conheça a trajetória <ChevronRight className="size-4" />
             </Link>
           </div>
           <div aria-hidden className="hidden h-56 w-px bg-gradient-to-b from-transparent via-dourado/50 to-transparent md:block" />
@@ -183,7 +184,7 @@ export default function Inicio() {
           <div className="flex flex-wrap justify-center gap-3">
             {whatsapp && (
               <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-xl bg-dourado px-6 text-sm font-medium text-sobre-dourado transition-colors hover:bg-dourado/90">
-                <MessageCircle className="size-4" /> {ESCRITORIO.whatsappExibicao}
+                <IconeWhatsapp className="size-4" /> {ESCRITORIO.whatsappExibicao}
               </a>
             )}
             <Link href="/contato" className="inline-flex h-12 items-center gap-2 rounded-xl border border-borda px-6 text-sm transition-colors hover:border-dourado/50">

@@ -30,8 +30,9 @@ const nextConfig: NextConfig = {
       "img-src 'self' data:",
       "font-src 'self' data:",
       "style-src 'self' 'unsafe-inline'",
-      `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
-      "connect-src 'self'",
+      // static.cloudflareinsights.com: contador de visitas gratuito do Cloudflare (Web Analytics).
+      `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
+      "connect-src 'self' https://cloudflareinsights.com",
     ].join("; ");
     return [
       {

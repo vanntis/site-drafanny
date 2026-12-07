@@ -1,9 +1,13 @@
-import type { Metadata } from "next";
 import { Secao } from "@/componentes/blocos";
 import { ESCRITORIO } from "@/conteudo/site";
+import { metaPagina, REGIAO } from "@/lib/seo";
 import { FormContato } from "./form-contato";
 
-export const metadata: Metadata = { title: "Contato" };
+export const metadata = metaPagina({
+  titulo: `Contato · ${ESCRITORIO.especialidade} no ${REGIAO}`,
+  descricao: `Fale com a ${ESCRITORIO.especialidade.toLowerCase()} ${ESCRITORIO.nome} pelo WhatsApp ${ESCRITORIO.whatsappExibicao} ou pelo formulário. ${ESCRITORIO.horario}, com sigilo profissional.`,
+  caminho: "/contato",
+});
 
 export default function Contato() {
   return (
