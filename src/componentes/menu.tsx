@@ -99,6 +99,7 @@ export function MenuCelular({ itens, areaCliente, whatsapp, whatsappExibicao }: 
                 href={whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-medicao="whatsapp-menu"
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-dourado px-6 text-sm font-medium text-sobre-dourado"
               >
                 <IconeWhatsapp className="size-4" /> {whatsappExibicao}

@@ -7,6 +7,7 @@ import { LINK_ACESSO_ADVOGADO, LINK_AREA_CLIENTE } from "@/lib/painel";
 import { linkWhatsapp } from "@/lib/whatsapp";
 import { CreditoVanntis } from "./credito-vanntis";
 import { IconeRede, IconeWhatsapp } from "./icones";
+import { MedicaoCliques } from "./medicao";
 import { Menu, MenuCelular } from "./menu";
 
 export function Monograma({ grande = false }: { grande?: boolean }) {
@@ -35,6 +36,7 @@ export function Moldura({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-dvh flex-1 flex-col">
+      <MedicaoCliques />
       <a
         href="#conteudo"
         className="sr-only z-50 rounded-lg bg-dourado px-4 py-2 text-sm text-sobre-dourado focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
@@ -66,6 +68,7 @@ export function Moldura({ children }: { children: React.ReactNode }) {
                 href={whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-medicao="whatsapp-cabecalho"
                 className="hidden items-center gap-2 rounded-full border border-dourado/50 px-4 py-2 text-sm text-dourado transition-colors hover:bg-dourado hover:text-sobre-dourado md:inline-flex"
               >
                 <IconeWhatsapp className="size-4" /> {ESCRITORIO.whatsappExibicao}
@@ -141,6 +144,7 @@ export function Moldura({ children }: { children: React.ReactNode }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Falar no WhatsApp"
+          data-medicao="whatsapp-flutuante"
           className="group fixed right-4 bottom-4 z-40 inline-flex size-14 items-center justify-center gap-2 rounded-full bg-dourado text-sobre-dourado shadow-lg shadow-black/40 ring-1 ring-black/10 transition-all hover:bg-[#d2b47a] md:right-6 md:bottom-6 md:h-14 md:w-auto md:px-6"
         >
           <IconeWhatsapp className="size-6 md:size-5" />
