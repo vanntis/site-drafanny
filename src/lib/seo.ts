@@ -26,6 +26,13 @@ export function metaPagina({ titulo, descricao, caminho }: { titulo?: string; de
       url: caminho,
       images: [{ url: "/compartilhar.jpg", width: 1200, height: 630, alt: `${ESCRITORIO.nome}, ${ESCRITORIO.especialidade}, ${ESCRITORIO.oab}` }],
     },
+    // Cartão grande no X/Twitter ao compartilhar o link (mesma imagem do Open Graph).
+    twitter: {
+      card: "summary_large_image",
+      title: tituloCompleto,
+      description: descricao,
+      images: ["/compartilhar.jpg"],
+    },
   };
 }
 
