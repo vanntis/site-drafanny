@@ -92,3 +92,18 @@
     radial-gradient(ellipse 45% 55% at 80% 40%, rgb(197 164 103 / 0.11), transparent 70%),
     radial-gradient(ellipse 30% 40% at 10% 90%, rgb(197 164 103 / 0.04), transparent 70%);
 }
+
+/*
+ * Respeita quem prefere menos movimento (ajuste de acessibilidade do
+ * sistema): desliga animações, transições e rolagem suave do site.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
