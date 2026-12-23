@@ -18,7 +18,12 @@ export type OrigemWhatsapp =
   | "whatsapp-menu"
   | "whatsapp-inicio"
   | "whatsapp-final"
-  | "whatsapp-formulario";
+  | "whatsapp-formulario"
+  | "whatsapp-contato"
+  | "whatsapp-area"
+  | "whatsapp-area-topo"
+  | "whatsapp-sobre"
+  | "whatsapp-404";
 
 export function registrarCliqueWhatsApp(origem: OrigemWhatsapp) {
   if (typeof window === "undefined") return;

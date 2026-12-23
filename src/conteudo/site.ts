@@ -17,7 +17,7 @@ export const ESCRITORIO = {
   nome: "Fanny Oliveira",
   nomeCompleto: "Dra. Fanny Nunes de Oliveira Jordão",
   especialidade: "Advogada Criminalista",
-  oab: "OAB/DF 88490",
+  oab: "OAB/DF 88.490",
   cidade: "Guará · Distrito Federal",
   /** Só números, com DDD. Deixe vazio para esconder os botões. */
   whatsapp: "61985554267",
@@ -217,13 +217,46 @@ export const DIFERENCIAIS: Diferencial[] = [
   { titulo: "Plantão criminal 24 horas", icone: "Clock" },
 ];
 
-export const SOBRE = `A Dra. Fanny Nunes de Oliveira Jordão é advogada criminalista inscrita na OAB do Distrito Federal sob o nº 88490, com escritório no Guará.
+/**
+ * Página "A Advogada" (/sobre). Texto enviado pela Dra. Fanny em dezembro de 2026:
+ * mude só com a aprovação dela.
+ */
+export const ADVOGADA = {
+  apresentacao: `Com atuação pautada na ética, na responsabilidade e no compromisso com a Justiça, a Dra. Fanny Oliveira exerce a advocacia com dedicação à defesa dos direitos e das garantias fundamentais, oferecendo atendimento jurídico humanizado, individualizado e estratégico.
 
-Atua em todas as fases da persecução penal: na delegacia, na audiência de custódia, durante o inquérito, no processo criminal, no Tribunal do Júri e na execução da pena.
+Advogada criminalista, com atendimento 24 horas, atua na defesa dos interesses de seus clientes desde a fase investigativa até as instâncias judiciais, incluindo acompanhamento em delegacias, audiências de custódia, Tribunal do Júri e execução penal. Sua atuação profissional também abrange outras áreas do Direito, proporcionando assistência jurídica de acordo com as particularidades de cada demanda.`,
+  formacao: {
+    titulo: "Formação acadêmica",
+    introducao: "Possui formação de pós-graduação nas seguintes áreas:",
+    areas: [
+      "Perícia Criminal",
+      "Direito Penal",
+      "Direito Processual Penal",
+      "Direito Civil",
+      "Direito Processual Civil",
+      "Direito Tributário",
+      "Direito Processual Tributário",
+    ],
+  },
+  institucional: {
+    titulo: "Atuação institucional na OAB",
+    introducao:
+      "Comprometida com o fortalecimento da advocacia, a valorização das prerrogativas profissionais e o aprimoramento do sistema de Justiça, integra importantes comissões da Ordem dos Advogados do Brasil:",
+    comissoes: [
+      { funcao: "Vice-Presidente da Comissão do Tribunal do Júri", onde: "OAB/DF, Subseção do Recanto das Emas" },
+      { funcao: "Membro da Comissão Especial em Defesa do Tribunal do Júri", onde: "Seccional da OAB/DF" },
+      { funcao: "Membro da Comissão de Ciências Criminais", onde: "Seccional da OAB/DF" },
+      { funcao: "Membro da Comissão de Direito Tributário", onde: "OAB/DF, Subseção de Águas Claras" },
+    ],
+  },
+  compromisso: {
+    titulo: "Compromisso profissional",
+    texto: `A Dra. Fanny Oliveira acredita que o exercício da advocacia vai além do conhecimento técnico: exige sensibilidade, responsabilidade, coragem e respeito à dignidade humana.
 
-O trabalho é próximo: cada cliente e cada família sabem em que fase está o caso e o que esperar da próxima etapa, em linguagem simples.
-
-Todas as informações compartilhadas são protegidas pelo sigilo profissional da advocacia.`;
+Sua atuação é fundamentada no estudo contínuo, na análise criteriosa de cada caso, na transparência e no respeito ao sigilo profissional, buscando soluções jurídicas adequadas às necessidades de cada cliente.`,
+  },
+  frase: "A advocacia é mais do que uma profissão: é um compromisso permanente com a liberdade, a dignidade humana e a Justiça.",
+};
 
 export const POLITICA_PRIVACIDADE = `Esta política explica como ${ESCRITORIO.nome} trata os dados pessoais enviados pelo formulário de contato deste site, conforme a Lei nº 13.709/2018 (LGPD).
 

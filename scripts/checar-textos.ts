@@ -2,7 +2,7 @@
  * Confere todos os textos do site contra as regras de publicidade da OAB.
  * Rodar antes de publicar: npm run checar-textos
  */
-import { AREAS, DIFERENCIAIS, ESCRITORIO, INICIO, POSTS, SOBRE, SOBRE_RESUMO } from "../src/conteudo/site";
+import { ADVOGADA, AREAS, DIFERENCIAIS, ESCRITORIO, INICIO, POSTS, SOBRE_RESUMO } from "../src/conteudo/site";
 import { verificarPublicidade } from "../src/lib/publicidade-oab";
 
 const textos: [string, string][] = [
@@ -11,7 +11,10 @@ const textos: [string, string][] = [
   ["Início: selo", INICIO.selo],
   ["Especialidade", ESCRITORIO.especialidade],
   ["Sobre (resumo)", SOBRE_RESUMO],
-  ["Sobre", SOBRE],
+  ["A Advogada: apresentação", ADVOGADA.apresentacao],
+  ["A Advogada: formação", [ADVOGADA.formacao.introducao, ...ADVOGADA.formacao.areas].join("\n")],
+  ["A Advogada: OAB", [ADVOGADA.institucional.introducao, ...ADVOGADA.institucional.comissoes.map((c) => `${c.funcao}, ${c.onde}`)].join("\n")],
+  ["A Advogada: compromisso", `${ADVOGADA.compromisso.texto}\n${ADVOGADA.frase}`],
   ...DIFERENCIAIS.map((d): [string, string] => [`Diferencial: ${d.titulo}`, d.titulo]),
   ...AREAS.map((a): [string, string] => [`Área: ${a.titulo}`, [a.titulo, a.texto, a.descricao, a.conteudo, ...a.atuacao].join("\n")]),
   ...POSTS.map((p): [string, string] => [`Blog: ${p.titulo}`, `${p.titulo}\n${p.resumo}\n${p.conteudo}`]),

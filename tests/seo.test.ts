@@ -5,7 +5,7 @@ import sitemap from "../src/app/sitemap";
 import { fichaGoogle, metaPagina, SITE } from "../src/lib/seo";
 
 test("metadata da página inicial tem descrição local e canonical", () => {
-  const m = metaPagina({ descricao: "Advogada Criminalista no Guará/DF, OAB/DF 88490. Plantão 24 horas.", caminho: "/" });
+  const m = metaPagina({ descricao: "Advogada Criminalista no Guará/DF, OAB/DF 88.490. Plantão 24 horas.", caminho: "/" });
   assert.match(String(m.description), /Guará\/DF/);
   assert.equal(m.alternates?.canonical, "/");
 });
@@ -25,7 +25,7 @@ test("ficha do Google é LegalService com OAB, telefone e plantão 24h", () => {
   const f = fichaGoogle();
   assert.equal(f["@type"], "LegalService");
   assert.equal(f.telephone, "+5561985554267");
-  assert.equal(f.employee.identifier, "OAB/DF 88490");
+  assert.equal(f.employee.identifier, "OAB/DF 88.490");
   assert.equal(f.address.addressLocality, "Guará, Brasília");
   assert.equal(f.openingHoursSpecification.opens, "00:00");
   assert.equal(f.openingHoursSpecification.closes, "23:59");
