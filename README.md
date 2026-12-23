@@ -14,7 +14,8 @@ painel, o formulário de contato também envia para lá.
    copie `PAINEL_CHAVE` (o `PAINEL_URL` já vem com o painel Vanntis como padrão). Se a
    assinatura for suspensa, o painel recusa e o e-mail continua chegando normalmente.
 3. **WhatsApp** (sempre): depois de registrar, o site abre o WhatsApp do escritório com a
-   mensagem da pessoa já escrita (nome, área e resumo).
+   mensagem da pessoa já escrita (nome, área e resumo). Se nem o e-mail nem o painel
+   registrarem, a tela avisa "Falta um passo" e pede para enviar a mensagem pelo WhatsApp.
 
 Proteções: campo-isca, tempo mínimo de envio, limite por IP e aceite obrigatório da política de privacidade.
 

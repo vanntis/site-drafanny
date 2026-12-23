@@ -3,7 +3,7 @@
 import { Menu as IconeMenu, UserRound, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { IconeWhatsapp } from "./icones";
 
@@ -44,6 +44,7 @@ export function Menu({ itens }: { itens: Item[] }) {
 export function MenuCelular({ itens, areaCliente, whatsapp, whatsappExibicao }: { itens: Item[]; areaCliente: string | null; whatsapp: string | null; whatsappExibicao: string }) {
   const atual = usePathname();
   const [aberto, setAberto] = useState(false);
+  const botao = useRef<HTMLButtonElement>(null);
   const [pagina, setPagina] = useState(atual);
   // Fecha ao trocar de página (ajuste de estado durante a renderização).
   if (pagina !== atual) {
@@ -51,20 +52,34 @@ export function MenuCelular({ itens, areaCliente, whatsapp, whatsappExibicao }: 
     setAberto(false);
   }
 
+  // Aberto, o menu é a única coisa utilizável: a página atrás fica parada e fora
+  // do alcance do teclado. Fecha também se a tela crescer (tablet deitado).
   useEffect(() => {
     if (!aberto) return;
-    const fechar = (e: KeyboardEvent) => e.key === "Escape" && setAberto(false);
-    window.addEventListener("keydown", fechar);
+    const atras = document.querySelectorAll("[data-fora-do-menu]");
+    const telaGrande = window.matchMedia("(min-width: 64rem)");
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setAberto(false);
+      botao.current?.focus();
+    };
+    const aoCrescer = () => telaGrande.matches && setAberto(false);
+    window.addEventListener("keydown", aoTeclar);
+    telaGrande.addEventListener("change", aoCrescer);
     document.body.style.overflow = "hidden";
+    atras.forEach((el) => el.setAttribute("inert", ""));
     return () => {
-      window.removeEventListener("keydown", fechar);
+      window.removeEventListener("keydown", aoTeclar);
+      telaGrande.removeEventListener("change", aoCrescer);
       document.body.style.overflow = "";
+      atras.forEach((el) => el.removeAttribute("inert"));
     };
   }, [aberto]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
+        ref={botao}
         type="button"
         onClick={() => setAberto((v) => !v)}
         aria-expanded={aberto}
@@ -106,7 +121,7 @@ export function MenuCelular({ itens, areaCliente, whatsapp, whatsappExibicao }: 
               </a>
             )}
             {areaCliente && (
-              <a href={areaCliente} className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-borda px-6 text-sm">
+              <a href={areaCliente} className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-dourado/60 px-6 text-sm">
                 <UserRound className="size-4" /> Área do cliente
               </a>
             )}

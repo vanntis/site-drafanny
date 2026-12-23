@@ -24,6 +24,11 @@
   | `whatsapp-inicio` | CTA do herói (`page.tsx`) |
   | `whatsapp-final` | CTA da chamada final (`page.tsx`) |
   | `whatsapp-formulario` | link "Abrir o WhatsApp" após enviar o formulário (`form-contato.tsx`) |
+  | `whatsapp-contato` | número no topo da página de contato (`contato/page.tsx`) |
+  | `whatsapp-area-topo` | botão após o título da área, no celular (`areas/[slug]/page.tsx`) |
+  | `whatsapp-area` | quadro "Precisa de orientação?" da área (`areas/[slug]/page.tsx`) |
+  | `whatsapp-sobre` | botão no fim da página da advogada (`sobre/page.tsx`) |
+  | `whatsapp-404` | página não encontrada (`not-found.tsx`) |
 
 - `src/lib/medicao.ts` (`registrarCliqueWhatsApp`): emite cada clique como
   evento DOM `site:whatsapp-clique` no `window` e, se existir um `gtag`

@@ -1,74 +1,76 @@
-# Publicar o site da Dra. Fanny no Cloudflare
+# Publicar o site da Dra. Fanny
 
-Faça uma vez, na ordem. Todos os comandos são digitados no terminal aberto na pasta
-`C:\Users\User\Desktop\Gestão advocacia\site-fanny`.
+**O site é publicado pelo GitHub.** Quando uma mudança entra na versão principal (`main`) do
+repositório `vanntis/site-drafanny`, o Cloudflare monta o site e põe no ar sozinho, em poucos minutos.
 
-## 1. Instalar o que foi adicionado
+**Não rode `npm run deploy` no computador.** As pastas antigas (`site`, `site-fanny` e
+`site-modelo`) têm o mesmo nome de projeto no Cloudflare: publicar de uma delas troca o site
+no ar pela versão velha.
 
-```powershell
-npm install
-```
+## 1. Antes de publicar uma mudança
 
-## 2. Entrar na sua conta do Cloudflare
-
-```powershell
-npx wrangler login
-```
-
-O navegador abre. Entre na sua conta do Cloudflare e clique em **Allow** (Permitir).
-
-## 3. Conferir o formulário de contato
-
-As chaves do formulário (as do e-mail, como `RESEND_API_KEY` e `EMAIL_DESTINO`) ficam no
-arquivo `.env.local`. Na hora de publicar, elas vão junto, então o formulário já funciona
-no Cloudflare. Se um dia precisar trocar uma chave, é só mudar o `.env.local` e publicar de novo.
-
-## 4. Testar no seu computador como vai ficar no Cloudflare (opcional)
+Na pasta deste repositório:
 
 ```powershell
-npm run preview
+npm run checar-textos
 ```
-
-Abra o endereço que aparecer (algo como http://localhost:8787). Para parar, aperte `Ctrl + C`.
-
-## 5. Publicar
 
 ```powershell
-npm run deploy
+npm test
 ```
 
-No final aparece um endereço terminado em `.workers.dev`. Abra para conferir.
+```powershell
+npm run build
+```
 
-## 6. Ligar o domínio fannyoliveiradv.com.br
+Os três precisam terminar sem erro. Para ver o site no computador, rode `npm run dev` e abra
+http://localhost:3001.
 
-1. O domínio precisa estar no Cloudflare. No painel do Cloudflare, clique em **Add a domain**,
-   digite `fannyoliveiradv.com.br` e siga os passos. Ele vai pedir para trocar os
-   "nameservers" na GoDaddy: copie os dois endereços que o Cloudflare mostrar e cole na
-   GoDaddy, em Meus domínios > fannyoliveiradv.com.br > DNS > Nameservers. Pode levar algumas horas.
-2. Depois, no painel do Cloudflare: **Workers & Pages** > **site-fanny-oliveira** >
-   **Settings** > **Domains & Routes** > **Add** > **Custom domain**. Adicione
-   `fannyoliveiradv.com.br` e também `www.fannyoliveiradv.com.br`.
+## 2. Publicar
 
-## 7. Avisar o Google
+1. Envie a mudança em um ramo separado e abra um pull request no GitHub.
+2. Confira e junte à `main` (**Merge**).
+3. No Cloudflare, em **Workers & Pages** > **site-fanny-oliveira** > **Deployments**, espere
+   a publicação terminar e abra https://fannyoliveiradv.com.br para conferir.
 
-1. Entre em https://search.google.com/search-console e adicione o domínio `fannyoliveiradv.com.br`
-   (o Google mostra um código para colocar no DNS do Cloudflare).
-2. No menu **Sitemaps**, digite `sitemap.xml` e clique em **Enviar**.
+Se algo sair errado, na mesma tela é possível voltar para a publicação anterior (**Rollback**).
 
-## 8. Ligar o formulário ao painel (contatos caem em "Contatos")
+## 3. Chaves do formulário
 
-1. No painel (painel.vanntis.com.br), entre como administrador, abra o escritório da Dra. Fanny
-   e, em **Integração com o site**, clique em **Gerar nova chave**. Copie a linha `PAINEL_CHAVE`.
-   Não mande essa chave para ninguém.
-2. No painel do Cloudflare: **Workers & Pages** > **site-fanny-oliveira** > **Settings** >
-   **Variables and Secrets** > **Add**. Tipo: **Secret**. Nome: `PAINEL_CHAVE`. Valor: a chave.
-   Clique em **Deploy** (ou **Save**).
-3. Rode `npm run deploy` (passo 5) para o site novo ir ao ar.
+As chaves ficam **só no Cloudflare**. O arquivo `.env.local` serve para testar no computador e
+nunca vai para o GitHub nem para o site no ar.
 
-Para testar: envie uma mensagem pelo formulário do site. Ela aparece em **Contatos** no painel
-e o WhatsApp abre com a mensagem pronta.
+Em **Workers & Pages** > **site-fanny-oliveira** > **Settings** > **Variables and Secrets**,
+confira se existem, todas com o tipo **Secret** (as de tipo texto ficam legíveis para quem entra na conta):
 
-## Sempre que mudar algo no site
+| Nome | Para que serve |
+| --- | --- |
+| `RESEND_API_KEY` | Enviar o e-mail de aviso |
+| `EMAIL_DESTINO` | E-mail que recebe os contatos |
+| `EMAIL_REMETENTE` | Remetente, com o domínio verificado no Resend |
+| `PAINEL_CHAVE` | Registrar o contato no painel Vanntis |
+| `IP_SAL` | Texto aleatório longo que embaralha o IP do visitante |
 
-Textos, imagens ou qualquer outra coisa: rode `npm run deploy` de novo. Uma imagem nova
-colocada em `public\imagens` só aparece no site depois disso.
+Sem `RESEND_API_KEY` e `EMAIL_DESTINO`, ou sem `PAINEL_CHAVE`, **nenhum contato é registrado**.
+Nesse caso, o site avisa a pessoa de que falta enviar a mensagem pelo WhatsApp.
+
+A `PAINEL_CHAVE` sai do painel (painel.vanntis.com.br): entre como administrador, abra o
+escritório da Dra. Fanny e, em **Integração com o site**, clique em **Gerar nova chave**. Não
+mande essa chave para ninguém.
+
+**Para testar:** envie uma mensagem pelo formulário do site no ar. Ela deve chegar no e-mail e
+em **Contatos** no painel. Se não chegar, o motivo aparece no Cloudflare, em **Logs**, nas
+linhas que começam com `[contato]`.
+
+## 4. Domínio
+
+Em **Settings** > **Domains & Routes** devem estar `fannyoliveiradv.com.br` e
+`www.fannyoliveiradv.com.br`, os dois como **Custom domain**. Os endereços `workers.dev` ficam
+desligados pelo `wrangler.jsonc`.
+
+No domínio, em **SSL/TLS** > **Edge Certificates**, deixe **Always Use HTTPS** ligado.
+
+## 5. Google
+
+Em https://search.google.com/search-console, com o domínio já confirmado, abra **Sitemaps**,
+digite `sitemap.xml` e clique em **Enviar**.

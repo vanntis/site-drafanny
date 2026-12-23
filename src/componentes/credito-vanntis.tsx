@@ -21,7 +21,7 @@ export function CreditoVanntis({ corDestaque = "var(--dourado, currentColor)", c
       target="_blank"
       rel="noopener"
       aria-label="Desenvolvido por Vanntis (abre em nova aba)"
-      className={`group inline-flex items-baseline gap-1.5 text-[11px] tracking-[0.18em] uppercase opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 ${className}`}
+      className={`group inline-flex items-baseline gap-1.5 text-[11px] tracking-[0.18em] uppercase ${className}`}
     >
       <span>Desenvolvido por</span>
       <span
