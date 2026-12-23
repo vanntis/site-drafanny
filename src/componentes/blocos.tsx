@@ -1,5 +1,5 @@
 export const Secao = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
-  <section className={`mx-auto w-full max-w-5xl px-4 sm:px-6 ${className}`}>{children}</section>
+  <section className={`mx-auto w-full max-w-6xl px-4 sm:px-6 ${className}`}>{children}</section>
 );
 
 export const Divisor = () => <div className="h-px w-16 bg-dourado/60" />;

@@ -3,9 +3,9 @@
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { ESCRITORIO } from "@/conteudo/site";
-import { envioSuspeito, mensagemWhatsapp, validarContato, type DadosContato } from "@/lib/contato-validacao";
+import { classificarEnvio, resultadoEnvio, validarContato, type Canal, type DadosContato, type Resultado } from "@/lib/contato-validacao";
 
-export type EstadoContato = { ok?: boolean; whatsapp?: string; erro?: string; erros?: Record<string, string>; valores?: Record<string, string> };
+export type EstadoContato = { situacao?: Exclude<Resultado["situacao"], "falhou">; whatsapp?: string; erro?: string; erros?: Record<string, string>; valores?: Record<string, string> };
 
 // Limite simples por IP (3 por hora), guardado na memória do servidor. No
 // Cloudflare essa memória é reiniciada com frequência, então o limite é só uma
@@ -22,8 +22,13 @@ function passouDoLimite(ip: string) {
   return false;
 }
 
+/** Deixa a falha no log do Cloudflare. Só o canal e o motivo, nunca dados da pessoa. */
+function registrarFalha(canal: string, motivo: string) {
+  console.error(`[contato] ${canal}: ${motivo}`);
+}
+
 /** Canal 1: e-mail para a advogada (Resend). Funciona sem painel. */
-async function enviarEmail(d: DadosContato): Promise<"ok" | "falhou" | "desligado"> {
+async function enviarEmail(d: DadosContato): Promise<Canal> {
   const chave = process.env.RESEND_API_KEY;
   const para = process.env.EMAIL_DESTINO;
   if (!chave || !para) return "desligado";
@@ -53,8 +58,10 @@ async function enviarEmail(d: DadosContato): Promise<"ok" | "falhou" | "desligad
       }),
       signal: AbortSignal.timeout(8000),
     });
+    if (!r.ok) registrarFalha("e-mail", `HTTP ${r.status}`);
     return r.ok ? "ok" : "falhou";
-  } catch {
+  } catch (e) {
+    registrarFalha("e-mail", e instanceof Error ? e.name : "erro");
     return "falhou";
   }
 }
@@ -70,7 +77,7 @@ function enderecoPainel() {
 }
 
 /** Canal 2 (opcional): painel do escritório. Liga sozinho quando PAINEL_CHAVE existe. */
-async function enviarPainel(d: DadosContato, ipHash: string): Promise<"ok" | "falhou" | "desligado"> {
+async function enviarPainel(d: DadosContato, ipHash: string): Promise<Canal> {
   const url = enderecoPainel();
   const chave = process.env.PAINEL_CHAVE?.trim();
   if (!url || !chave) return "desligado";
@@ -82,8 +89,10 @@ async function enviarPainel(d: DadosContato, ipHash: string): Promise<"ok" | "fa
       signal: AbortSignal.timeout(8000),
     });
     // 402 = escritório sem assinatura do painel: tudo bem, o e-mail já foi.
+    if (!r.ok && r.status !== 402) registrarFalha("painel", `HTTP ${r.status}`);
     return r.ok ? "ok" : "falhou";
-  } catch {
+  } catch (e) {
+    registrarFalha("painel", e instanceof Error ? e.name : "erro");
     return "falhou";
   }
 }
@@ -95,12 +104,14 @@ async function enviarPainel(d: DadosContato, ipHash: string): Promise<"ok" | "fa
  * com testes em tests/contato.test.ts.)
  */
 export async function enviarContato(_: EstadoContato, fd: FormData): Promise<EstadoContato> {
-  const valores = Object.fromEntries(["nome", "telefone", "email", "area", "resumo", "t"].map((k) => [k, String(fd.get(k) ?? "")]));
+  const valores = Object.fromEntries(["nome", "telefone", "email", "area", "resumo", "aceite"].map((k) => [k, String(fd.get(k) ?? "")]));
 
-  // Robô (campo-isca preenchido ou envio rápido demais): finge que deu certo.
-  if (envioSuspeito({ website: String(fd.get("website") ?? ""), t: valores.t })) return { ok: true };
+  const envio = classificarEnvio({ website: String(fd.get("website") ?? ""), decorrido: String(fd.get("decorrido") ?? "") });
+  // Robô (campo-isca preenchido): finge que deu certo.
+  if (envio === "robo") return { situacao: "recebida" };
+  if (envio === "rapido") return { erro: "Não conseguimos confirmar o envio. Toque em enviar de novo ou fale pelo WhatsApp.", valores };
 
-  const p = validarContato({ ...valores, aceite: fd.get("aceite") ?? undefined });
+  const p = validarContato(valores);
   if (!p.ok) return { erros: p.erros, valores };
 
   const h = await headers();
@@ -111,9 +122,9 @@ export async function enviarContato(_: EstadoContato, fd: FormData): Promise<Est
 
   // Primeiro registra (painel e/ou e-mail); depois a pessoa segue para o WhatsApp.
   const [email, painel] = await Promise.all([enviarEmail(p.dados), enviarPainel(p.dados, ipHash)]);
-  const whatsapp = mensagemWhatsapp(p.dados) ?? undefined;
-  if (email === "ok" || painel === "ok") return { ok: true, whatsapp };
-  if (whatsapp) return { ok: true, whatsapp }; // não registrou, mas o WhatsApp ainda leva a mensagem
+  const { situacao, whatsapp } = resultadoEnvio(email, painel, p.dados);
+  if (situacao !== "recebida") registrarFalha("nenhum canal registrou", `e-mail ${email}, painel ${painel}`);
+  if (situacao !== "falhou") return { situacao, whatsapp };
   if (email === "desligado" && painel === "desligado") {
     return { erro: "O formulário ainda não está ativo. Por favor, fale pelo telefone.", valores };
   }

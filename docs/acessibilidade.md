@@ -55,9 +55,6 @@ com ✅; o resto precisa de teste manual num celular de verdade.
 
 ## Dívidas conhecidas (não corrigidas aqui de propósito)
 
-- **Foco não volta ao botão do menu ao fechar com `Escape`**: o menu fecha,
-  mas o foco fica onde estava. Para corrigir seria preciso gerenciar o foco
-  ao fechar — mudança pequena, mas que pede teste com leitor de tela antes.
-- **Erros sem `aria-describedby`**: os erros têm `role="alert"`, mas não
-  estão ligados ao campo via `aria-describedby`. Funciona, mas a ligação
-  explícita é o ideal — fica para um próximo passo com teste manual.
+- **Foco no menu e erros ligados ao campo**: corrigidos em 2026-12-23 (o foco
+  volta ao botão ao fechar com `Escape`, a página atrás do menu fica `inert`
+  e os erros usam `aria-describedby`). Falta conferir com leitor de tela.

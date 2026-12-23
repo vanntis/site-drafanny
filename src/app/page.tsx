@@ -33,7 +33,7 @@ export default function Inicio() {
       {/* ---------------- Apresentação ---------------- */}
       <section className="relative overflow-hidden">
         {fundo && (
-          <div aria-hidden className="absolute inset-y-0 right-0 w-full [mask-image:linear-gradient(to_right,transparent,black_40%)] md:w-3/4">
+          <div aria-hidden className="absolute inset-y-0 right-0 w-full [mask-image:linear-gradient(to_right,transparent,black_40%)] lg:w-3/4">
             {/* A foto original tem fundo cinza claro: escurecida e aquecida para virar parte do carvão. */}
             <Image
               src={fundo}
@@ -47,12 +47,12 @@ export default function Inicio() {
             <div className="absolute inset-0 bg-gradient-to-t from-fundo via-transparent to-fundo/60" />
           </div>
         )}
-        <div className="relative mx-auto grid w-full max-w-6xl items-end gap-10 px-4 pt-8 sm:px-6 md:grid-cols-[0.85fr_1.15fr] md:pt-16">
+        <div className="relative mx-auto grid w-full max-w-6xl items-end gap-10 px-4 pt-8 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:pt-6">
           {/* Foto */}
-          <div className="relative order-2 mx-auto aspect-[3/5] w-full max-w-[15rem] sm:max-w-sm md:order-1 md:max-w-md">
+          <div className="relative order-2 mx-auto aspect-[3/5] w-full max-w-[15rem] sm:max-w-sm lg:order-1">
             {retrato ? (
               <div className="absolute inset-0 overflow-hidden rounded-t-[10rem] border border-b-0 border-dourado/30 [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
-                <Image src={retrato} alt={ESCRITORIO.nomeCompleto} fill priority className="object-cover object-[50%_0%] [filter:brightness(0.92)_contrast(1.05)]" sizes="(min-width: 768px) 40vw, 90vw" />
+                <Image src={retrato} alt={ESCRITORIO.nomeCompleto} fill priority className="object-cover object-[50%_0%] [filter:brightness(0.92)_contrast(1.05)]" sizes="(min-width: 640px) 24rem, 15rem" />
                 {/* Escurece levemente as bordas para o fundo do tribunal não competir com ela. */}
                 <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_55%_35%,transparent_45%,rgb(21_21_21/0.55)_100%)]" />
               </div>
@@ -66,7 +66,7 @@ export default function Inicio() {
           </div>
 
           {/* Texto */}
-          <div className="order-1 text-center md:order-2 md:pb-24">
+          <div className="order-1 text-center lg:order-2">
             {logo ? (
               // O logo já traz o nome e "Advogada": ele é o título da página.
               <h1 className="flex justify-center">
@@ -88,7 +88,7 @@ export default function Inicio() {
             )}
             <p className="mx-auto mt-6 max-w-lg font-serif text-xl leading-snug text-texto/90 italic sm:mt-8 sm:text-2xl">{INICIO.chamada}</p>
 
-            <div className="mt-6 flex flex-col items-center justify-center gap-4 sm:mt-10 sm:flex-row sm:items-stretch">
+            <div className="mt-6 flex flex-col items-center justify-center gap-4 sm:mt-10 sm:flex-row">
               <span className="inline-flex items-center gap-2 rounded-xl border border-dourado/40 bg-dourado/5 px-4 py-2 text-xs whitespace-nowrap sm:py-3 sm:text-sm text-dourado">
                 <Clock className="size-4" /> {INICIO.selo}
               </span>
@@ -98,7 +98,7 @@ export default function Inicio() {
               </span>
             </div>
 
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:mt-10 sm:flex-row sm:flex-wrap">
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
               {whatsapp && (
                 <a
                   href={whatsapp}
@@ -110,7 +110,7 @@ export default function Inicio() {
                   <IconeWhatsapp className="size-4" /> Falar no WhatsApp
                 </a>
               )}
-              <Link href="/contato" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-borda px-6 text-sm transition-colors hover:border-dourado/50">
+              <Link href="/contato" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-dourado/60 px-6 text-sm transition-colors hover:border-dourado">
                 Enviar mensagem <ArrowRight className="size-4" />
               </Link>
             </div>
@@ -188,7 +188,7 @@ export default function Inicio() {
                 <IconeWhatsapp className="size-4" /> {ESCRITORIO.whatsappExibicao}
               </a>
             )}
-            <Link href="/contato" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-borda px-6 text-sm transition-colors hover:border-dourado/50">
+            <Link href="/contato" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-dourado/60 px-6 text-sm transition-colors hover:border-dourado">
               Formulário de contato
             </Link>
           </div>

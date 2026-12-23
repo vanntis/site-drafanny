@@ -49,6 +49,12 @@ export default async function PaginaArea({ params }: PageProps<"/areas/[slug]">)
           <p className="mt-3 text-suave">
             {ESCRITORIO.especialidade} · {ESCRITORIO.oab} · {ESCRITORIO.bairro}/{ESCRITORIO.uf}
           </p>
+          {/* No celular o quadro de contato fica no fim do texto: quem tem pressa encontra o botão aqui. */}
+          {whatsapp && (
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" data-medicao="whatsapp-area-topo" className="mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-dourado px-6 text-sm font-medium text-sobre-dourado transition-colors hover:bg-dourado/90 lg:hidden">
+              <IconeWhatsapp className="size-4" /> Falar no WhatsApp
+            </a>
+          )}
           <div className="my-10">
             <Divisor />
           </div>
@@ -79,12 +85,13 @@ export default async function PaginaArea({ params }: PageProps<"/areas/[slug]">)
                   href={whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-medicao="whatsapp-area"
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-dourado px-5 text-sm font-medium text-sobre-dourado transition-colors hover:bg-dourado/90"
                 >
                   <IconeWhatsapp className="size-4" /> Falar no WhatsApp
                 </a>
               )}
-              <Link href="/contato" className="inline-flex h-12 items-center justify-center rounded-xl border border-borda px-5 text-sm transition-colors hover:border-dourado/50">
+              <Link href="/contato" className="inline-flex h-12 items-center justify-center rounded-xl border border-dourado/60 px-5 text-sm transition-colors hover:border-dourado">
                 Enviar mensagem
               </Link>
             </div>

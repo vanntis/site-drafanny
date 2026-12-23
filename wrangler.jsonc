@@ -9,5 +9,11 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
-  "observability": { "enabled": true }
+  // Publicar não apaga as variáveis cadastradas no painel do Cloudflare.
+  "keep_vars": true,
+  // O site atende só no domínio próprio: sem cópias em workers.dev.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Guarda os erros do site, mas não o registro de cada acesso (que inclui o IP).
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
 }

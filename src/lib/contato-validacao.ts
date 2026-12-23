@@ -43,21 +43,38 @@ export function validarContato(valores: Record<string, unknown>): { ok: true; da
 }
 
 /**
- * Envio suspeito de robô: campo-isca preenchido ou envio rápido demais.
- * (A action finge que deu certo nesses casos, para não confirmar ao robô.)
+ * Classifica o envio antes de tudo:
+ *  - "robo": o campo-isca veio preenchido (a action finge que deu certo);
+ *  - "rapido": enviado antes do tempo mínimo (a action pede para enviar de novo).
+ * `decorrido` é o tempo medido no próprio navegador, em ms, e não uma data:
+ * relógio errado no celular não atrapalha. Sem esse valor (página sem
+ * JavaScript), a mensagem segue, porque pode ser uma pessoa.
  */
-export function envioSuspeito({ website, t, agora = Date.now() }: { website: string; t: string; agora?: number }): boolean {
-  if (website !== "") return true;
-  const aberto = Number(t);
-  if (!aberto || agora - aberto < TEMPO_MINIMO_MS) return true;
-  return false;
+export function classificarEnvio({ website, decorrido }: { website: string; decorrido: string }): "robo" | "rapido" | "ok" {
+  if (website !== "") return "robo";
+  if (decorrido !== "" && Number(decorrido) < TEMPO_MINIMO_MS) return "rapido";
+  return "ok";
+}
+
+export type Canal = "ok" | "falhou" | "desligado";
+export type Resultado = { situacao: "recebida" | "falta-whatsapp" | "falhou"; whatsapp?: string };
+
+/**
+ * O que dizer à pessoa depois de tentar registrar. Só é "recebida" quando o
+ * e-mail ou o painel confirmou; sem isso, a mensagem só chega pelo WhatsApp.
+ */
+export function resultadoEnvio(email: Canal, painel: Canal, d: DadosContato): Resultado {
+  const registrada = email === "ok" || painel === "ok";
+  const whatsapp = mensagemWhatsapp(d, registrada) ?? undefined;
+  if (registrada) return { situacao: "recebida", whatsapp };
+  return { situacao: whatsapp ? "falta-whatsapp" : "falhou", whatsapp };
 }
 
 /** Link do WhatsApp do escritório com um resumo do que a pessoa escreveu. */
-export function mensagemWhatsapp(d: DadosContato) {
+export function mensagemWhatsapp(d: DadosContato, registrada = true) {
   const resumo = d.resumo.length > 400 ? `${d.resumo.slice(0, 400).trimEnd()}…` : d.resumo;
   const texto = [
-    `Olá, Dra. ${ESCRITORIO.nome.split(" ")[0]}! Sou ${d.nome} e acabei de enviar meu contato pelo site.`,
+    `Olá, Dra. ${ESCRITORIO.nome.split(" ")[0]}! Sou ${d.nome} e ${registrada ? "acabei de enviar meu contato pelo site" : "vim pelo site"}.`,
     d.area ? `Assunto: ${d.area}.` : "",
     resumo ? `Resumo: ${resumo}` : "",
   ]
