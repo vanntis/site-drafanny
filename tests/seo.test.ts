@@ -5,8 +5,8 @@ import sitemap from "../src/app/sitemap";
 import { fichaGoogle, metaPagina, SITE } from "../src/lib/seo";
 
 test("metadata da página inicial tem descrição local e canonical", () => {
-  const m = metaPagina({ descricao: "Advogada Criminalista no Guará/DF, OAB/DF 88.490. Plantão 24 horas.", caminho: "/" });
-  assert.match(String(m.description), /Guará\/DF/);
+  const m = metaPagina({ descricao: "Advogada Criminalista no DF e Entorno, OAB/DF 88.490. Plantão 24 horas.", caminho: "/" });
+  assert.match(String(m.description), /DF e Entorno/);
   assert.equal(m.alternates?.canonical, "/");
 });
 
@@ -34,7 +34,7 @@ test("ficha do Google é LegalService com OAB, telefone e plantão 24h", () => {
 
 test("sitemap lista as páginas públicas e nenhuma rota interna", () => {
   const urls = sitemap().map((p) => p.url);
-  for (const caminho of ["/", "/areas", "/areas/prisao-em-flagrante", "/sobre", "/contato", "/privacidade"]) {
+  for (const caminho of ["/", "/areas", "/areas/delegacia-24-horas", "/sobre", "/contato", "/privacidade"]) {
     assert.ok(urls.includes(`${SITE}${caminho}`), `falta ${caminho}`);
   }
   assert.ok(urls.every((u) => !/\/painel|\/api\//.test(u)));
@@ -45,4 +45,16 @@ test("robots libera o site, bloqueia rotas internas e aponta o sitemap", () => {
   const regras = Array.isArray(r.rules) ? r.rules[0] : r.rules;
   assert.ok((regras.disallow as string[]).includes("/api/"));
   assert.equal(r.sitemap, `${SITE}/sitemap.xml`);
+});
+
+test("o site se apresenta no DF e Entorno, e o Guará aparece só como endereço", () => {
+  assert.match(JSON.stringify(metaPagina({ descricao: "x", caminho: "/" }).openGraph), /Advogada Criminalista no DF e Entorno/);
+  const f = fichaGoogle();
+  assert.match(f.description, /no DF e Entorno/);
+  assert.deepEqual(f.areaServed.map((a) => a.name), ["Distrito Federal", "Entorno do Distrito Federal"]);
+  assert.equal(f.address.addressLocality, "Guará, Brasília");
+});
+
+test("o Instagram dela vai para a ficha do Google", () => {
+  assert.deepEqual(fichaGoogle().sameAs, ["https://www.instagram.com/fannyoliveiraadv/"]);
 });

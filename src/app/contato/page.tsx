@@ -1,6 +1,6 @@
-import { Secao } from "@/componentes/blocos";
-import { IconeWhatsapp } from "@/componentes/icones";
-import { ESCRITORIO } from "@/conteudo/site";
+import { Abertura, Secao } from "@/componentes/blocos";
+import { IconeRede, IconeWhatsapp } from "@/componentes/icones";
+import { ARROBA_INSTAGRAM, ESCRITORIO, REDES } from "@/conteudo/site";
 import { metaPagina, REGIAO } from "@/lib/seo";
 import { linkWhatsapp } from "@/lib/whatsapp";
 import { FormContato } from "./form-contato";
@@ -14,29 +14,44 @@ export const metadata = metaPagina({
 export default function Contato() {
   const whatsapp = linkWhatsapp(ESCRITORIO.whatsapp, "Olá! Vim pelo site e gostaria de falar com a Dra. Fanny.");
   return (
-    <Secao className="py-20">
-      <div className="grid gap-16 lg:grid-cols-[1fr_1.3fr]">
+    <>
+      <Abertura titulo="Conte o que aconteceu">
+        <p className="mt-6 max-w-2xl text-lg text-suave">Cada mensagem é lida com atenção. As informações são tratadas com sigilo profissional.</p>
+      </Abertura>
+      <Secao className="grid gap-14 py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-20">
         <div>
-          <p className="text-xs tracking-[0.32em] text-dourado uppercase">Contato</p>
-          <h1 className="mt-4 text-5xl leading-tight">Conte o que aconteceu</h1>
-          <p className="mt-6 leading-relaxed text-suave">
-            Escreva um resumo da situação. Cada mensagem é lida com atenção, e o retorno vem pelo telefone ou e-mail informado. As informações são tratadas com sigilo profissional.
-          </p>
+          <h2 className="text-3xl sm:text-4xl">É urgente</h2>
+          <p className="mt-3 text-suave">{ESCRITORIO.horario}. Fale pelo WhatsApp:</p>
+          <p className="mt-4 font-serif text-[2.6rem] leading-tight font-medium whitespace-nowrap lining-nums sm:text-5xl">{ESCRITORIO.whatsappExibicao}</p>
           {whatsapp && (
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" data-medicao="whatsapp-contato" className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-dourado px-6 text-sm font-medium text-sobre-dourado transition-colors hover:bg-dourado/90">
-              <IconeWhatsapp className="size-4" /> WhatsApp {ESCRITORIO.whatsappExibicao}
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" data-medicao="whatsapp-contato" className="botao mt-6 max-sm:w-full">
+              <IconeWhatsapp className="size-5" /> Falar no WhatsApp
             </a>
           )}
-          <div className="mt-8 space-y-2 text-sm text-suave">
+          <address className="mt-10 text-suave not-italic">
             {ESCRITORIO.endereco && <p>{ESCRITORIO.endereco}</p>}
-            {ESCRITORIO.email && <p>{ESCRITORIO.email}</p>}
-            {ESCRITORIO.horario && <p>{ESCRITORIO.horario}</p>}
-          </div>
+            {ESCRITORIO.email && (
+              <a href={`mailto:${ESCRITORIO.email}`} className="ligacao mt-2 inline-block py-1">
+                {ESCRITORIO.email}
+              </a>
+            )}
+            {REDES.instagram && (
+              <a href={REDES.instagram} target="_blank" rel="noopener noreferrer" className="mt-2 flex w-fit items-center gap-2 py-1">
+                <IconeRede.instagram className="size-5 text-dourado" />
+                <span className="ligacao">
+                  <span className="sr-only">Instagram </span>
+                  {ARROBA_INSTAGRAM}
+                </span>
+              </a>
+            )}
+          </address>
         </div>
-        <div className="rounded-2xl border border-borda bg-cartao p-6 sm:p-8">
+        <div className="max-lg:border-t max-lg:border-borda max-lg:pt-14 lg:border-l lg:border-borda lg:pl-20">
+          <h2 className="text-3xl sm:text-4xl">Prefiro escrever</h2>
+          <p className="mt-3 mb-9 text-suave">Escreva um resumo da situação. O retorno vem pelo telefone ou e-mail informado.</p>
           <FormContato />
         </div>
-      </div>
-    </Secao>
+      </Secao>
+    </>
   );
 }

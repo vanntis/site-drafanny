@@ -1,37 +1,27 @@
-import { ChevronRight } from "lucide-react";
-import Link from "next/link";
-import { Secao } from "@/componentes/blocos";
-import { Icone } from "@/componentes/icones";
-import { AREAS, ESCRITORIO } from "@/conteudo/site";
+import { Abertura, Secao } from "@/componentes/blocos";
+import { Conversa } from "@/componentes/conversa";
+import { FioDePe } from "@/componentes/fio";
+import { ESCRITORIO } from "@/conteudo/site";
 import { metaPagina, REGIAO } from "@/lib/seo";
+import { linkWhatsapp } from "@/lib/whatsapp";
 
 export const metadata = metaPagina({
   titulo: `Áreas de atuação em Direito Criminal no ${REGIAO}`,
-  descricao: `${ESCRITORIO.especialidade} no ${REGIAO}: prisão em flagrante, audiência de custódia, inquérito, processos criminais, Tribunal do Júri, tornozeleira e execução penal.`,
+  descricao: `${ESCRITORIO.especialidade} no ${REGIAO}: delegacia 24h, custódia, inquérito, processos, Tribunais Superiores, júri, medidas cautelares e execução penal.`,
   caminho: "/areas",
 });
 
 export default function Areas() {
+  const whatsapp = linkWhatsapp(ESCRITORIO.whatsapp, "Olá! Vim pelo site e gostaria de falar com a Dra. Fanny.");
   return (
-    <Secao className="py-20">
-      <p className="text-xs tracking-[0.32em] text-dourado uppercase">Direito Criminal</p>
-      <h1 className="mt-4 text-5xl">Áreas de atuação</h1>
-      <div className="mt-12 divide-y divide-borda border-y border-borda">
-        {AREAS.map((a) => (
-          <Link
-            key={a.slug}
-            href={`/areas/${a.slug}`}
-            className="group grid gap-4 py-10 transition-colors sm:grid-cols-[3rem_16rem_1fr_auto] sm:items-start"
-          >
-            <Icone nome={a.icone} className="size-8 text-dourado" />
-            <h2 className="font-serif text-2xl transition-colors group-hover:text-dourado">{a.titulo}</h2>
-            <p className="leading-relaxed text-texto/85">{a.texto}</p>
-            <span className="inline-flex items-center gap-1 text-sm text-dourado sm:pt-1">
-              Saiba mais <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-            </span>
-          </Link>
-        ))}
-      </div>
-    </Secao>
+    <>
+      <Abertura titulo="Áreas de atuação em Direito Criminal">
+        <p className="mt-6 max-w-2xl text-lg text-suave">Na ordem em que um caso costuma andar. Nem todo caso passa por todas as fases.</p>
+      </Abertura>
+      <Secao className="pt-12 pb-20 sm:pt-16 sm:pb-28">
+        <FioDePe modo="area" />
+      </Secao>
+      <Conversa whatsapp={whatsapp} medicao="whatsapp-areas" />
+    </>
   );
 }

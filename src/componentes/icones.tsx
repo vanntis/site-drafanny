@@ -1,12 +1,3 @@
-import { Clock, FileSearch, Gavel, Landmark, LockKeyhole, Scale, ShieldCheck, Siren, Users, Watch, type LucideIcon } from "lucide-react";
-
-const ICONES: Record<string, LucideIcon> = { Clock, FileSearch, Gavel, Landmark, LockKeyhole, Scale, ShieldCheck, Siren, Users, Watch };
-
-export function Icone({ nome, className }: { nome: string; className?: string }) {
-  const C = ICONES[nome] ?? Scale;
-  return <C className={className} strokeWidth={1.4} aria-hidden />;
-}
-
 /* Ícones das redes (traço simples, no mesmo estilo dos demais). */
 const base = { fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 

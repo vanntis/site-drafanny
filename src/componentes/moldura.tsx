@@ -1,7 +1,6 @@
-import { Mail, MapPin, Scale, UserRound } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { ESCRITORIO, POSTS, REDES } from "@/conteudo/site";
+import { ARROBA_INSTAGRAM, ESCRITORIO, POSTS, REDES } from "@/conteudo/site";
 import { imagem } from "@/lib/imagens";
 import { LINK_ACESSO_ADVOGADO, LINK_AREA_CLIENTE } from "@/lib/painel";
 import { linkWhatsapp } from "@/lib/whatsapp";
@@ -11,20 +10,9 @@ import { IconeRede, IconeWhatsapp } from "./icones";
 import { MedicaoCliques } from "./medicao";
 import { Menu, MenuCelular } from "./menu";
 
-export function Monograma({ grande = false }: { grande?: boolean }) {
-  return (
-    <span className={`relative flex items-center justify-center rounded-full border border-dourado/60 ${grande ? "size-20" : "size-10"}`} aria-hidden>
-      <span className={`font-serif tracking-[0.08em] text-dourado ${grande ? "text-3xl" : "text-base"}`}>FO</span>
-      <span className={`absolute flex items-center justify-center rounded-full bg-fundo ${grande ? "-bottom-3 size-6" : "-bottom-2 size-4"}`}>
-        <Scale className={`text-dourado ${grande ? "size-4" : "size-3"}`} strokeWidth={1.5} />
-      </span>
-    </span>
-  );
-}
-
 export function Moldura({ children }: { children: React.ReactNode }) {
   const whatsapp = linkWhatsapp(ESCRITORIO.whatsapp, "Olá! Vim pelo site e gostaria de falar com a Dra. Fanny.");
-  // Só o "FO" com a balança (o nome já aparece escrito ao lado).
+  // Só o "FO" com a balança, do logo original dela, sem alterar (o nome já aparece escrito ao lado).
   const marca = imagem("logo-marca.webp", "logo-marca.png");
   const itens = [
     { href: "/", rotulo: "Início" },
@@ -40,17 +28,17 @@ export function Moldura({ children }: { children: React.ReactNode }) {
       <MedicaoCliques />
       <a
         href="#conteudo"
-        className="sr-only z-[60] rounded-lg bg-dourado px-4 py-2 text-sm text-sobre-dourado focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-[60] bg-[#c5a467] px-4 py-2 text-[#151515] focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Pular para o conteúdo
       </a>
-      <header className="sticky top-0 z-50 border-b border-borda bg-fundo/80 backdrop-blur-md">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-x-8 gap-y-2 px-4 py-3 sm:px-6 lg:py-4">
+      <header className="escuro sticky top-0 z-50 border-b border-borda">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-x-8 px-5 py-3 sm:px-6">
           <Link href="/" className="flex items-center gap-3">
-            {marca ? <Image src={marca} alt="" width={168} height={128} className="h-10 w-auto lg:h-11" priority /> : <Monograma />}
+            {marca && <Image src={marca} alt="" width={168} height={128} className="h-10 w-auto lg:h-11" priority />}
             <span className="leading-tight">
-              <span className="block font-serif text-lg tracking-wide">{ESCRITORIO.nome.toUpperCase()}</span>
-              <span className="block text-[10px] tracking-[0.28em] text-dourado uppercase">{ESCRITORIO.especialidade}</span>
+              <span className="block font-serif text-[1.35rem] leading-6 font-medium">{ESCRITORIO.nome}</span>
+              <span className="block text-[11px] leading-5 font-medium tracking-[0.06em] whitespace-nowrap text-dourado uppercase min-[360px]:text-xs min-[360px]:tracking-[0.09em]">{ESCRITORIO.legendaLogo}</span>
             </span>
           </Link>
           <MenuCelular itens={itens} areaCliente={LINK_AREA_CLIENTE} whatsapp={whatsapp} whatsappExibicao={ESCRITORIO.whatsappExibicao} />
@@ -59,9 +47,9 @@ export function Moldura({ children }: { children: React.ReactNode }) {
             {LINK_AREA_CLIENTE && (
               <a
                 href={LINK_AREA_CLIENTE}
-                className="inline-flex items-center gap-2 rounded-full border border-dourado/60 px-4 py-2 text-sm text-texto/90 transition-colors hover:border-dourado/50 hover:text-dourado"
+                className="py-2 text-[15px] text-suave transition-colors hover:text-texto"
               >
-                <UserRound className="size-4" /> Área do cliente
+                Área do cliente
               </a>
             )}
             {whatsapp && (
@@ -70,7 +58,7 @@ export function Moldura({ children }: { children: React.ReactNode }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-medicao="whatsapp-cabecalho"
-                className="inline-flex items-center gap-2 rounded-full border border-dourado/50 px-4 py-2 text-sm text-dourado transition-colors hover:bg-dourado hover:text-sobre-dourado focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dourado"
+                className="inline-flex items-center gap-2 py-2 text-[15px] text-dourado transition-colors hover:text-texto"
               >
                 <IconeWhatsapp className="size-4" /> {ESCRITORIO.whatsappExibicao}
               </a>
@@ -83,56 +71,73 @@ export function Moldura({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      <footer data-fora-do-menu className="faixa border-t border-borda">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-12 text-sm text-suave sm:px-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-3">
-            {marca ? <Image src={marca} alt="" width={168} height={128} className="h-12 w-auto" /> : <Monograma />}
-            <div className="leading-tight">
-              <p className="font-serif text-lg text-texto">{ESCRITORIO.nome}</p>
-              <p className="text-xs">
-                {ESCRITORIO.especialidade} · {ESCRITORIO.oab}
+      <footer data-fora-do-menu className="escuro">
+        <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
+          <div className="grid gap-10 border-t border-borda py-12 text-[15px] text-suave md:grid-cols-[minmax(0,1fr)_auto_auto] md:gap-16">
+            <div>
+              {marca && (
+                <div className="mb-8 inline-flex flex-col items-center gap-2.5">
+                  <Image src={marca} alt="" width={168} height={128} className="h-16 w-auto" />
+                  <p className="text-xs font-medium tracking-[0.12em] text-dourado uppercase">{ESCRITORIO.legendaLogo}</p>
+                </div>
+              )}
+              <p className="font-serif text-2xl font-medium text-texto">{ESCRITORIO.nomeCompleto}</p>
+              <p className="mt-2">
+                {ESCRITORIO.especialidade}, {ESCRITORIO.oab}
               </p>
+              <p>{ESCRITORIO.endereco}</p>
+              {ESCRITORIO.email && (
+                <a href={`mailto:${ESCRITORIO.email}`} className="inline-block py-2 hover:text-texto">
+                  {ESCRITORIO.email}
+                </a>
+              )}
+              {redes.length > 0 && (
+                <div className="mt-1 flex flex-wrap gap-x-5">
+                  {redes.map(([rede, url]) => {
+                    const I = IconeRede[rede];
+                    return (
+                      <a key={rede} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 py-2 text-dourado transition-colors hover:text-texto">
+                        <I className="size-5" />
+                        {rede === "instagram" ? (
+                          <span>
+                            <span className="sr-only">Instagram </span>
+                            {ARROBA_INSTAGRAM}
+                          </span>
+                        ) : (
+                          <span className="capitalize">{rede}</span>
+                        )}
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
             </div>
-          </div>
-          <div className="flex flex-col gap-2 md:items-center">
-            <p className="flex items-center gap-2">
-              <MapPin className="size-4 text-dourado" /> {ESCRITORIO.endereco}
-            </p>
-            {ESCRITORIO.email && (
-              <a href={`mailto:${ESCRITORIO.email}`} className="flex items-center gap-2 py-2 hover:text-dourado">
-                <Mail className="size-4 text-dourado" /> {ESCRITORIO.email}
-              </a>
-            )}
-          </div>
-          <div className="flex flex-col gap-3 md:items-end">
-            {redes.length > 0 && (
-              <div className="flex gap-3">
-                {redes.map(([rede, url]) => {
-                  const I = IconeRede[rede];
-                  return (
-                    <a key={rede} href={url} target="_blank" rel="noopener noreferrer" aria-label={rede} className="text-dourado/80 transition-colors hover:text-dourado">
-                      <I className="size-5" />
-                    </a>
-                  );
-                })}
-              </div>
-            )}
-            <div className="flex gap-4 text-xs">
-              <Link href="/privacidade" className="py-2 hover:text-dourado">
+            <nav aria-label="Rodapé" className="flex flex-col items-start">
+              {itens.map((i) => (
+                <Link key={i.href} href={i.href} className="py-1.5 hover:text-texto">
+                  {i.rotulo}
+                </Link>
+              ))}
+            </nav>
+            <div className="flex flex-col items-start">
+              <Link href="/privacidade" className="py-1.5 hover:text-texto">
                 Política de privacidade
               </Link>
+              {LINK_AREA_CLIENTE && (
+                <a href={LINK_AREA_CLIENTE} className="py-1.5 hover:text-texto">
+                  Área do cliente
+                </a>
+              )}
               {LINK_ACESSO_ADVOGADO && (
-                <a href={LINK_ACESSO_ADVOGADO} className="py-2 hover:text-dourado">
+                <a href={LINK_ACESSO_ADVOGADO} className="py-1.5 hover:text-texto">
                   Acesso do advogado
                 </a>
               )}
             </div>
           </div>
-        </div>
-        <div className="border-t border-borda/70">
-          <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-3 px-4 pt-5 pb-24 text-xs text-suave sm:px-6 md:flex-row md:justify-between">
+          <div className="flex flex-col gap-3 border-t border-borda pt-6 pb-24 text-sm text-suave md:flex-row md:justify-between lg:pb-8">
             <p>
-              © {new Date().getFullYear()} {ESCRITORIO.nome}. Todos os direitos reservados.
+              © {new Date().getFullYear()} {ESCRITORIO.nome}. Conteúdo informativo.
             </p>
             <CreditoVanntis />
           </div>

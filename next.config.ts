@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { ENDERECOS_ANTIGOS } from "./src/lib/enderecos";
 
 /**
  * Site da Dra. Fanny Oliveira. Projeto independente do painel: funciona
@@ -19,6 +20,9 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    return Object.entries(ENDERECOS_ANTIGOS).map(([source, destination]) => ({ source, destination, permanent: true }));
   },
   async headers() {
     const csp = [

@@ -1,35 +1,45 @@
 @import "tailwindcss";
 
 /*
- * Identidade do site da Dra. Fanny Oliveira: preto/grafite e dourado só como
- * destaque. Este site é feito sob medida; as cores ficam aqui, no próprio
- * projeto, e não dependem do painel.
+ * Identidade do site da Dra. Fanny Oliveira.
+ *  - Papel para ler: o miolo das páginas é claro.
+ *  - Carvão para receber: cabeçalho, abertura e rodapé (classe "escuro").
+ *  - Dourado é linha: o fio do processo, o botão principal e o ponto atual.
+ *  - Sem cartões: o que separa os conteúdos é fio e espaço.
  */
 :root {
-  /* Preto carvão (não preto puro), com um segundo tom para alternar seções */
+  --fundo: #f5f1ea;
+  --texto: #1c1a17;
+  --suave: #5f594f;
+  --borda: #dbd3c5;
+  --campo: #7d766a;
+  --dourado: #7a5c26; /* links e destaques: 5,5:1 sobre o papel */
+  --fio: #c5a467;
+  --erro: #a3262a;
+  color-scheme: light;
+}
+
+.escuro {
   --fundo: #151515;
-  --fundo-2: #1b1b1b;
   --texto: #ece8e1;
-  --cartao: #1f1f20;
-  --suave: #948f87;
-  --borda: #2c2b2b;
+  --suave: #a7a198;
+  --borda: #343230;
   --campo: #77736d;
   --dourado: #c5a467;
-  --sobre-dourado: #0b0b0c;
   --erro: #f2777b;
   color-scheme: dark;
+  background-color: var(--fundo);
+  color: var(--texto);
 }
 
 @theme inline {
   --color-fundo: var(--fundo);
-  --color-fundo-2: var(--fundo-2);
   --color-texto: var(--texto);
-  --color-cartao: var(--cartao);
   --color-suave: var(--suave);
   --color-borda: var(--borda);
   --color-campo: var(--campo);
   --color-dourado: var(--dourado);
-  --color-sobre-dourado: var(--sobre-dourado);
+  --color-fio: var(--fio);
   --color-erro: var(--erro);
   --font-sans: var(--font-inter);
   --font-serif: var(--font-cormorant);
@@ -40,57 +50,79 @@
     border-color: var(--borda);
   }
   body {
-    /*
-     * Profundidade sem perder a sobriedade:
-     *  1. uma luz suave vinda do alto (o centro da página é um pouco mais claro);
-     *  2. bordas levemente mais escuras (vinheta);
-     *  3. um grão fino quase imperceptível, que tira o aspecto "chapado".
-     */
     background-color: var(--fundo);
-    background-image:
-      radial-gradient(ellipse 120% 70% at 50% -10%, rgb(255 255 255 / 0.045), transparent 60%),
-      radial-gradient(ellipse 140% 100% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.35) 100%);
-    background-attachment: fixed;
     color: var(--texto);
     font-family: var(--font-inter), system-ui, sans-serif;
-  }
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.07;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
-  }
-  body > * {
-    position: relative;
-    z-index: 1;
+    font-size: 17px;
+    line-height: 1.65;
   }
   h1,
   h2,
   h3 {
     font-family: var(--font-cormorant), Georgia, serif;
     font-weight: 500;
-    letter-spacing: 0.01em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--dourado);
+    outline-offset: 3px;
   }
   ::selection {
     background: rgb(197 164 103 / 0.35);
   }
 }
 
-/* Seção com o segundo tom de carvão, para dar ritmo à página. */
-@utility faixa {
-  /* semitransparente: o brilho interativo continua aparecendo por trás */
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.02), transparent 40%), rgb(27 27 27 / 0.55);
+/* Botão principal: um por tela. */
+@utility botao {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border-radius: 2px;
+  background: #c5a467;
+  padding: 0.75rem 1.75rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: #151515;
+  transition: background-color 150ms;
+  &:hover {
+    background: #d6b881;
+  }
 }
 
-/* Brilho dourado discreto atrás do título principal. */
-@utility brilho {
-  background:
-    radial-gradient(ellipse 45% 55% at 80% 40%, rgb(197 164 103 / 0.11), transparent 70%),
-    radial-gradient(ellipse 30% 40% at 10% 90%, rgb(197 164 103 / 0.04), transparent 70%);
+/* Caminho secundário: texto com fio embaixo, sem caixa. */
+@utility ligacao {
+  text-decoration-line: underline;
+  text-decoration-color: var(--fio);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+  transition: text-decoration-thickness 150ms;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* O fio se desenha uma vez, na abertura das páginas de área. */
+@keyframes desenhar {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* Texto justificado (pedido da Dra. Fanny para a página sobre ela). As sílabas
+   se separam no fim da linha para não abrir buracos entre as palavras. */
+@utility justificado {
+  text-align: justify;
+  hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+}
+
+@utility desenha-fio {
+  transform-origin: left;
+  animation: desenhar 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 /*

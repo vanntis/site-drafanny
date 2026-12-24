@@ -4,21 +4,21 @@
  * publicidade da OAB (sem promessa de resultado, sem preços, sem comparações).
  *
  * IMAGENS: coloque os arquivos em public/imagens/ com estes nomes e elas
- * aparecem sozinhas (sem arquivo, o site mostra um espaço elegante no lugar):
- *   (pode ser .webp, .jpg ou .png; a .webp, mais leve, tem preferência)
- *   - fanny.jpg   → foto profissional da Dra. Fanny (retrato, fundo escuro de preferência)
- *   - logo.png       → logo completo com fundo transparente (título da página inicial)
- *   - logo-marca.png → só o "FO" com a balança (cabeçalho e rodapé)
- *   - fundo.jpg   → imagem de fundo da apresentação (ex.: estátua da Justiça, biblioteca)
- *   - sobre.jpg   → foto para a seção "Sobre a advogada" (opcional)
+ * aparecem sozinhas (.webp, .jpg ou .png; a .webp, mais leve, tem preferência):
+ *   - fanny      → foto profissional da Dra. Fanny (retrato vertical)
+ *   - logo-marca → o "FO" com a balança do logo dela (cabeçalho e rodapé)
+ *   - sobre      → foto para a página "A Advogada" (opcional)
  */
 
 export const ESCRITORIO = {
   nome: "Fanny Oliveira",
   nomeCompleto: "Dra. Fanny Nunes de Oliveira Jordão",
   especialidade: "Advogada Criminalista",
+  /** Escrito junto do logo, no topo e no rodapé (pedido da Dra. Fanny). */
+  legendaLogo: "Advogada Criminal",
   oab: "OAB/DF 88.490",
-  cidade: "Guará · Distrito Federal",
+  /** Onde ela atende. Aparece no Início e nos títulos do Google. */
+  regiao: "DF e Entorno",
   /** Só números, com DDD. Deixe vazio para esconder os botões. */
   whatsapp: "61985554267",
   whatsappExibicao: "(61) 98555-4267",
@@ -34,26 +34,40 @@ export const ESCRITORIO = {
 
 /** Redes sociais: preencha o endereço completo para o ícone aparecer. */
 export const REDES = {
-  instagram: "",
+  instagram: "https://www.instagram.com/fannyoliveiraadv/",
   facebook: "",
   youtube: "",
   linkedin: "",
 };
 
+/** "@usuario" do Instagram, tirado do endereço acima. */
+export const ARROBA_INSTAGRAM = REDES.instagram ? `@${REDES.instagram.split("/").filter(Boolean).pop()}` : "";
+
 export const INICIO = {
-  chamada: "Defesa técnica, estratégica e humanizada em todas as fases do processo penal.",
+  chamada: "Defesa criminal, da delegacia à execução da pena.",
   apresentacao:
     "Atuação em delegacia, audiência de custódia, inquérito, processo e Tribunal do Júri, com acompanhamento próximo e comunicação clara em cada etapa.",
-  selo: "Advocacia criminal 24 horas",
-  atuacaoResumo: "Delegacia · Audiência de Custódia · Inquérito · Processo · Tribunal do Júri",
+  momento: "Em que momento você está?",
+  momentoAjuda: "Escolha a situação mais parecida com a sua. Cada página explica o que acontece e o que vem depois. Nem todo caso passa por todas as fases.",
 };
 
 export type Area = {
   titulo: string;
   /** Endereço da página da área: /areas/<slug> */
   slug: string;
-  icone: string;
-  /** Frase curta dos cartões da página inicial e da lista de áreas. */
+  /** Quando costuma acontecer, escrito ao lado do fio do processo. */
+  momento: string;
+  /** A situação na voz da família. */
+  situacao: string;
+  /** Lugar no fio: uma fase, um caminho dentro de uma fase ou algo que vale em várias. */
+  lugar: "fase" | "varias" | { ramoDe: string };
+  /** Atuação principal: aparece maior no fio do processo. */
+  destaque?: true;
+  /** Título da página no Google, quando o nome da área sozinho confunde. */
+  tituloGoogle?: string;
+  /** Como o assunto entra na mensagem do WhatsApp, quando o nome da área não encaixa na frase. */
+  assunto?: string;
+  /** Frase curta da lista de áreas e da abertura da página. */
   texto: string;
   /** Resumo para o Google (até uns 155 caracteres). */
   descricao: string;
@@ -64,44 +78,54 @@ export type Area = {
 };
 
 /**
- * Os nomes de ícone vêm da biblioteca lucide (ver src/componentes/icones.tsx).
+ * A ordem das fases aqui é a ordem do fio do processo (ver src/lib/fases.ts).
  * Os textos são informativos, sem promessa de resultado (Provimento 205/2021).
  */
 export const AREAS: Area[] = [
   {
-    titulo: "Prisão em Flagrante",
-    slug: "prisao-em-flagrante",
-    icone: "Siren",
-    texto: "Atendimento imediato na delegacia, acompanhamento do depoimento e análise da legalidade da prisão.",
+    titulo: "Delegacia 24h",
+    slug: "delegacia-24-horas",
+    momento: "Primeiras horas",
+    situacao: "Alguém foi preso agora",
+    lugar: "fase",
+    tituloGoogle: "Advogada na delegacia 24 horas",
+    assunto: "uma prisão",
+    texto: "Atendimento na delegacia a qualquer hora, em prisão em flagrante e em cumprimento de mandado de prisão.",
     descricao:
-      "Prisão em flagrante no Guará e no DF: atendimento na delegacia, acompanhamento do depoimento e análise da legalidade da prisão. Plantão 24 horas.",
+      "Atendimento em delegacia 24 horas no DF e Entorno: prisão em flagrante, mandado de prisão, acompanhamento do depoimento e análise da prisão.",
     conteudo: `A prisão em flagrante acontece quando a pessoa é detida no momento do fato ou logo depois dele. Ela é levada à delegacia, onde a autoridade policial ouve os envolvidos e lavra o auto de prisão em flagrante.
 
-A Constituição assegura a quem é preso o direito de permanecer calado, de ter a família avisada e de ser assistido por advogado. Em até 24 horas, a pessoa recebe a nota de culpa e o auto de prisão é enviado ao juiz.
+No mandado de prisão é diferente: a ordem foi dada antes por um juiz, e a polícia a cumpre. Nesse caso, é preciso saber qual processo deu origem ao mandado e se ele ainda é válido.
+
+Nas duas situações, a Constituição assegura o direito de permanecer calado, de ter a família avisada e de ser assistido por advogado. No flagrante, em até 24 horas a pessoa recebe a nota de culpa e o auto de prisão é enviado ao juiz.
 
 Nas primeiras horas, a orientação técnica faz diferença: o depoimento na delegacia fica registrado no processo e é o ponto de partida da defesa.`,
     atuacao: [
       "Comparecimento à delegacia para conversar reservadamente com a pessoa presa",
       "Acompanhamento do depoimento e orientação sobre o direito ao silêncio",
-      "Análise da legalidade da prisão e do auto de prisão em flagrante",
+      "Análise da legalidade do flagrante ou do mandado de prisão",
       "Pedido de fiança, quando a lei permite, e preparação para a audiência de custódia",
     ],
   },
   {
     titulo: "Audiência de Custódia",
     slug: "audiencia-de-custodia",
-    icone: "Landmark",
-    texto: "Atuação na audiência para verificar a regularidade da prisão e buscar as medidas cabíveis à liberdade.",
+    momento: "Em regra, até 24 horas",
+    situacao: "A pessoa presa vai ser ouvida por um juiz",
+    lugar: "fase",
+    texto: "Atuação na audiência depois de flagrante ou de mandado de prisão, para verificar a regularidade da prisão e buscar as medidas cabíveis à liberdade.",
     descricao:
-      "Audiência de custódia no DF: atuação para verificar a regularidade da prisão e pedir a liberdade provisória ou medidas cautelares cabíveis.",
+      "Audiência de custódia no DF e Entorno, em flagrante ou mandado de prisão: verificação da regularidade da prisão e pedido das medidas cabíveis à liberdade.",
     conteudo: `Toda pessoa presa deve ser apresentada a um juiz, em regra em até 24 horas. Nessa audiência de custódia, o juiz verifica se a prisão foi legal, se houve maus-tratos e se a pessoa precisa continuar presa enquanto o caso é investigado.
 
-Ao final, o juiz pode relaxar a prisão ilegal, conceder a liberdade provisória (com ou sem medidas cautelares, como comparecimento periódico ou tornozeleira) ou converter a prisão em preventiva.
+A audiência acontece tanto na prisão em flagrante quanto na prisão por mandado. No mandado, o juiz confere se a ordem foi cumprida de forma regular e como a pessoa foi tratada.
+
+No flagrante, ao final, o juiz pode relaxar a prisão ilegal, conceder a liberdade provisória (com ou sem medidas cautelares, como comparecimento periódico ou tornozeleira) ou converter a prisão em preventiva.
 
 A família ajuda muito reunindo documentos que mostrem endereço fixo, trabalho e laços com a comunidade, como comprovante de residência e carteira de trabalho.`,
     atuacao: [
       "Entrevista reservada com a pessoa presa antes da audiência",
-      "Análise do auto de prisão e das circunstâncias do caso",
+      "Análise do auto de prisão ou do mandado e das circunstâncias do caso",
       "Pedido de relaxamento da prisão ou de liberdade provisória",
       "Orientação à família sobre documentos e próximos passos",
     ],
@@ -109,10 +133,12 @@ A família ajuda muito reunindo documentos que mostrem endereço fixo, trabalho 
   {
     titulo: "Inquérito Policial",
     slug: "inquerito-policial",
-    icone: "FileSearch",
+    momento: "Investigação",
+    situacao: "Recebi uma intimação para depor",
+    lugar: "fase",
     texto: "Acompanhamento da investigação, acesso aos autos, depoimentos e pedidos de diligências.",
     descricao:
-      "Inquérito policial no DF: acompanhamento da investigação, acesso aos autos, preparação para depoimentos e pedidos de diligências.",
+      "Inquérito policial no DF e Entorno: acompanhamento da investigação, acesso aos autos, preparação para depoimentos e pedidos de diligências.",
     conteudo: `O inquérito policial é a fase de investigação conduzida pela Polícia Civil. Nela são ouvidas testemunhas, feitas perícias e reunidas as provas que depois vão ao Ministério Público.
 
 Quem recebe uma intimação para depor, como investigado ou testemunha, tem o direito de ir acompanhado de advogado. A lei também assegura ao advogado o acesso às provas já documentadas no inquérito.
@@ -126,31 +152,37 @@ Acompanhar essa fase desde o começo permite apresentar documentos, indicar test
     ],
   },
   {
-    titulo: "Processos Criminais",
+    titulo: "Processos Criminais e Tribunais Superiores",
     slug: "processos-criminais",
-    icone: "Scale",
-    texto: "Defesa em todas as fases da ação penal, da resposta à acusação aos recursos nos tribunais.",
+    momento: "Na Justiça",
+    situacao: "Existe um processo criminal",
+    lugar: "fase",
+    texto: "Defesa em todas as fases da ação penal, da resposta à acusação aos recursos no STJ e no STF.",
     descricao:
-      "Defesa em processos criminais no DF: resposta à acusação, audiências, alegações finais, recursos e habeas corpus.",
+      "Defesa em processos criminais no DF, no Entorno e nos Tribunais Superiores: audiências, recursos ao STJ e ao STF e habeas corpus.",
     conteudo: `O processo criminal começa quando o Ministério Público oferece a denúncia e o juiz a recebe. A pessoa acusada é citada e tem 10 dias para apresentar a resposta à acusação, que é a primeira manifestação da defesa no processo.
 
-Depois vêm as audiências, com testemunhas e o interrogatório, as alegações finais e a sentença. Da sentença cabe recurso ao Tribunal de Justiça e, em alguns casos, aos tribunais superiores.
+Depois vêm as audiências, com testemunhas e o interrogatório, as alegações finais e a sentença. Da sentença cabe recurso ao Tribunal de Justiça.
+
+Em alguns casos, o processo chega aos Tribunais Superiores: o Superior Tribunal de Justiça (STJ), quando se discute a aplicação da lei federal, e o Supremo Tribunal Federal (STF), quando a questão é da Constituição. Em regra, eles não reexaminam as provas.
 
 Em vários casos a lei prevê alternativas ao processo, como o acordo de não persecução penal, a transação penal e a suspensão condicional do processo. A defesa avalia se alguma delas se aplica.`,
     atuacao: [
       "Resposta à acusação e análise completa das provas",
       "Atuação nas audiências e no interrogatório",
       "Avaliação de acordos e benefícios previstos em lei",
-      "Recursos e habeas corpus nos tribunais",
+      "Recursos e habeas corpus no Tribunal de Justiça, no STJ e no STF",
     ],
   },
   {
     titulo: "Tribunal do Júri",
     slug: "tribunal-do-juri",
-    icone: "Gavel",
+    momento: "Na Justiça",
+    situacao: "O caso pode ir a júri popular",
+    lugar: { ramoDe: "processos-criminais" },
     texto: "Atuação em crimes dolosos contra a vida, da instrução à sessão de julgamento em plenário.",
     descricao:
-      "Tribunal do Júri no DF: defesa em crimes dolosos contra a vida, da primeira fase à sessão de julgamento em plenário.",
+      "Tribunal do Júri no DF e Entorno: defesa em crimes dolosos contra a vida, da primeira fase à sessão de julgamento em plenário.",
     conteudo: `O Tribunal do Júri julga os crimes dolosos contra a vida, como o homicídio e o feminicídio. Nele, quem decide se a pessoa é culpada não é o juiz, mas sete jurados sorteados entre cidadãos da comunidade.
 
 O processo tem duas fases. Na primeira, o juiz ouve as provas e decide se o caso vai ou não a julgamento pelo júri. Na segunda, acontece a sessão em plenário, com debates entre acusação e defesa diante dos jurados.
@@ -164,39 +196,72 @@ Por isso a preparação é longa e cuidadosa: estudo das provas, das testemunhas
     ],
   },
   {
-    titulo: "Tornozeleira Eletrônica",
-    slug: "tornozeleira-eletronica",
-    icone: "Watch",
-    texto: "Pedidos e acompanhamento de monitoração eletrônica e das condições impostas pela Justiça.",
+    titulo: "Medidas Cautelares",
+    slug: "medidas-cautelares",
+    momento: "Em mais de uma fase",
+    situacao: "O juiz determinou tornozeleira ou medida protetiva",
+    lugar: "varias",
+    texto: "Tornozeleira eletrônica, medida protetiva e defesa em caso de quebra de medidas cautelares.",
     descricao:
-      "Tornozeleira eletrônica no DF: pedidos de monitoração, ajustes de horários e áreas, e acompanhamento das condições fixadas pela Justiça.",
-    conteudo: `A monitoração eletrônica pode ser fixada como medida cautelar, no lugar da prisão, ou durante o cumprimento da pena. Junto com ela, o juiz define regras como horários de recolhimento, áreas permitidas e cuidados com o equipamento.
+      "Medidas cautelares no DF e Entorno: tornozeleira eletrônica, medida protetiva, ajuste das condições e defesa em caso de alegada quebra das medidas.",
+    conteudo: `Medidas cautelares são condições que o juiz pode fixar no lugar da prisão, como comparecer em juízo, não sair da cidade, ficar em casa à noite ou usar tornozeleira.
 
-Descumprir as condições, mesmo sem querer (por exemplo, deixar a bateria acabar), pode trazer consequências sérias, inclusive a volta à prisão.
+Tornozeleira: a monitoração eletrônica pode ser fixada como medida cautelar ou durante o cumprimento da pena. Junto com ela, o juiz define horários, áreas permitidas e cuidados com o equipamento. Quando a rotina muda, como um novo trabalho, estudo ou tratamento de saúde, é possível pedir o ajuste das condições ou a retirada do equipamento.
 
-Quando a rotina muda, como um novo trabalho, estudo ou tratamento de saúde, é possível pedir ao juiz o ajuste das condições ou a retirada do equipamento.`,
+Medida protetiva: prevista na Lei Maria da Penha, pode determinar o afastamento do lar e proibir contato ou aproximação. Descumprir uma medida protetiva é crime, mesmo que o contato tenha sido combinado entre as partes.
+
+Quebra de medidas cautelares: quando há notícia de descumprimento, o juiz pode trocar a medida, somar outra ou, em último caso, decretar a prisão preventiva. Por isso é importante explicar o que aconteceu o quanto antes, inclusive em situações sem intenção, como a bateria que acabou.`,
     atuacao: [
-      "Pedido de monitoração eletrônica no lugar da prisão, quando cabível",
-      "Orientação sobre as condições e cuidados com o equipamento",
-      "Pedidos de ajuste de horários e áreas por trabalho, estudo ou saúde",
-      "Defesa em casos de alegado descumprimento",
+      "Pedido de medidas cautelares no lugar da prisão, quando cabível",
+      "Pedidos de ajuste ou retirada da tornozeleira por trabalho, estudo ou saúde",
+      "Atuação em processos de medida protetiva e orientação sobre as condições fixadas",
+      "Defesa em casos de alegada quebra de medidas cautelares",
+    ],
+  },
+  {
+    titulo: "Acolhimento da Família",
+    slug: "acolhimento-da-familia",
+    momento: "Em mais de uma fase",
+    situacao: "Minha família precisa de orientação",
+    lugar: "varias",
+    tituloGoogle: "Auxílio-reclusão e acolhimento da família do preso",
+    assunto: "a família de uma pessoa presa",
+    texto: "Orientação à família da pessoa presa e pedido de auxílio-reclusão.",
+    descricao:
+      "Acolhimento da família da pessoa presa no DF e Entorno: orientação sobre os próximos passos e pedido de auxílio-reclusão ao INSS.",
+    conteudo: `A prisão de uma pessoa muda a vida da família inteira. Surgem dúvidas sobre onde ela está, como visitar, quais documentos reunir e como ficam as contas da casa.
+
+O auxílio-reclusão é um benefício do INSS pago aos dependentes, como filhos, cônjuge ou companheiro, e não à pessoa presa. Em regra, ela precisa estar em regime fechado, ser segurada do INSS, ter o tempo mínimo de contribuição e ser de baixa renda na data da prisão.
+
+A lei prevê exceções, e nem toda família tem direito. Por isso cada caso precisa ser analisado, com os documentos da prisão, do trabalho e dos dependentes.`,
+    atuacao: [
+      "Explicação à família sobre a situação da pessoa presa e os próximos passos",
+      "Orientação sobre visitas e documentos",
+      "Análise dos requisitos do auxílio-reclusão",
+      "Pedido do benefício ao INSS e recurso em caso de negativa",
     ],
   },
   {
     titulo: "Execução Penal",
     slug: "execucao-penal",
-    icone: "LockKeyhole",
-    texto: "Pedidos de progressão de regime, livramento condicional, remição e demais direitos na execução da pena.",
+    momento: "Cumprimento de pena",
+    situacao: "Alguém está cumprindo pena",
+    lugar: "fase",
+    destaque: true,
+    texto: "Progressão de regime, livramento condicional, remição, trabalho do preso e demais direitos no cumprimento da pena.",
     descricao:
-      "Execução penal no DF: progressão de regime, livramento condicional, remição de pena e demais direitos de quem cumpre pena.",
+      "Execução penal no DF e Entorno: progressão de regime, livramento condicional, remição, trabalho do preso e demais direitos de quem cumpre pena.",
     conteudo: `Depois da condenação, começa a execução penal, regida pela Lei de Execução Penal. É nessa fase que se acompanham o cálculo da pena e os direitos de quem a cumpre.
 
 Entre eles estão a progressão de regime (do fechado para o semiaberto e depois para o aberto), o livramento condicional e a remição, que desconta dias de pena pelo trabalho, pelo estudo ou pela leitura.
+
+Trabalho do preso: a Lei de Execução Penal prevê o trabalho dentro da unidade e, com autorização, fora dela. Ele é remunerado e, nos regimes fechado e semiaberto, cada três dias trabalhados descontam um dia da pena.
 
 Os prazos dependem do crime, da pena e do histórico de cada pessoa. Acompanhar o processo de execução evita que um direito seja pedido com atraso.`,
     atuacao: [
       "Conferência do cálculo da pena e dos prazos",
       "Pedidos de progressão de regime e livramento condicional",
+      "Pedidos de trabalho interno ou externo, quando cabíveis",
       "Pedidos de remição por trabalho, estudo ou leitura",
       "Defesa em procedimentos por falta disciplinar",
     ],
@@ -206,15 +271,22 @@ Os prazos dependem do crime, da pena e do histórico de cada pessoa. Acompanhar 
 /** Procura a área pelo endereço (slug). */
 export const areaPorSlug = (slug: string) => AREAS.find((a) => a.slug === slug);
 
-export const SOBRE_RESUMO =
-  "Advogada criminalista, com atuação firme e estratégica na defesa dos direitos e garantias fundamentais, em todas as fases da persecução penal.";
+/** Início: o que a família precisa saber primeiro. Tirado das páginas de Flagrante e de Custódia. */
+export const PRIMEIRAS_HORAS = {
+  titulo: "Se alguém foi preso, as primeiras 24 horas",
+  passos: [
+    { titulo: "Direito ao silêncio", texto: "A Constituição assegura a quem é preso o direito de permanecer calado e de ter a família avisada." },
+    { titulo: "Advogado na delegacia", texto: "A pessoa pode ser assistida por advogado já no depoimento, que fica registrado no processo." },
+    { titulo: "Documentos para reunir", texto: "Comprovante de residência, carteira de trabalho e o que mostrar laços com a comunidade." },
+    { titulo: "A decisão do juiz", texto: "Na custódia de um flagrante, ele pode relaxar a prisão ilegal, conceder a liberdade provisória ou converter a prisão em preventiva." },
+  ],
+};
 
-export type Diferencial = { titulo: string; icone: string };
-export const DIFERENCIAIS: Diferencial[] = [
-  { titulo: "Defesa técnica e personalizada", icone: "ShieldCheck" },
-  { titulo: "Respeito às garantias constitucionais", icone: "Scale" },
-  { titulo: "Atendimento humanizado e sigiloso", icone: "Users" },
-  { titulo: "Plantão criminal 24 horas", icone: "Clock" },
+/** Início: quem atende, só com fatos que já estão na página "A Advogada". */
+export const QUEM_ATENDE = [
+  { titulo: "Tribunal do Júri", texto: "Vice-Presidente da Comissão do Tribunal do Júri da OAB/DF, Subseção do Recanto das Emas." },
+  { titulo: "Pós-graduação", texto: "Perícia Criminal, Direito Penal e Direito Processual Penal, entre outras áreas." },
+  { titulo: "Atendimento", texto: "Plantão criminal 24 horas, com sigilo profissional." },
 ];
 
 /**
