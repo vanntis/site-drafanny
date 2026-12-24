@@ -1,7 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
-import { Divisor, Paragrafos, Secao } from "@/componentes/blocos";
-import { IconeWhatsapp } from "@/componentes/icones";
+import { Bloco, Paragrafos, Secao } from "@/componentes/blocos";
+import { Conversa } from "@/componentes/conversa";
 import { ADVOGADA, ESCRITORIO } from "@/conteudo/site";
 import { imagem } from "@/lib/imagens";
 import { metaPagina, REGIAO } from "@/lib/seo";
@@ -17,80 +16,73 @@ export default function Sobre() {
   const foto = imagem("sobre.webp", "sobre.jpg", "fanny.webp", "fanny.png", "fanny.jpg");
   const whatsapp = linkWhatsapp(ESCRITORIO.whatsapp, "Olá! Vim pelo site e gostaria de falar com a Dra. Fanny.");
   const { apresentacao, formacao, institucional, compromisso, frase } = ADVOGADA;
+  // As mesmas sete áreas que ela enviou, com as criminais primeiro.
+  const criminal = formacao.areas.filter((a) => /Criminal|Penal/.test(a));
+  const demais = formacao.areas.filter((a) => !criminal.includes(a));
   return (
-    <Secao className="py-16 sm:py-20">
-      {/* No celular a foto vem logo depois do nome; no computador fica ao lado. */}
-      <div className={`grid gap-y-10 ${foto ? "md:grid-cols-[1fr_0.8fr] md:grid-rows-[auto_1fr] md:gap-x-14" : ""}`}>
-        <div className="max-w-2xl">
-          <p className="text-xs tracking-[0.32em] text-dourado uppercase">A Advogada</p>
-          <h1 className="mt-4 text-4xl leading-tight sm:text-5xl">{ESCRITORIO.nomeCompleto}</h1>
-          <p className="mt-3 text-suave">Advogada | {ESCRITORIO.oab}</p>
-        </div>
-        {foto && (
-          <div className="relative aspect-[4/5] w-full max-w-md self-start overflow-hidden rounded-2xl border border-borda md:col-start-2 md:row-span-2 md:row-start-1 md:max-w-none">
-            <Image src={foto} alt={ESCRITORIO.nomeCompleto} fill className="object-cover object-top" sizes="(min-width: 768px) 40vw, 92vw" />
+    <>
+      <div className="escuro overflow-hidden">
+        <div className={`mx-auto grid w-full max-w-6xl sm:px-6 ${foto ? "sm:grid-cols-[15rem_minmax(0,1fr)] sm:gap-8 md:grid-cols-[18rem_minmax(0,1fr)] md:gap-10 lg:grid-cols-[24rem_minmax(0,1fr)] lg:gap-16" : ""}`}>
+          <div className="px-5 pt-12 pb-8 sm:order-2 sm:self-end sm:px-0 sm:pb-12">
+            <h1 className="text-[2.75rem] lg:text-6xl">{ESCRITORIO.nomeCompleto}</h1>
+            <p className="mt-5 text-lg text-dourado">
+              {ESCRITORIO.especialidade}, {ESCRITORIO.oab}
+            </p>
           </div>
-        )}
-        <div className="max-w-2xl">
-          <div className="mb-10">
-            <Divisor />
-          </div>
-          <Paragrafos texto={apresentacao} />
+          {foto && (
+            <div className="relative aspect-[20/21] w-full sm:aspect-auto sm:h-[30rem] md:h-[32rem] lg:h-[36rem]">
+              <Image src={foto} alt="" fill priority className="object-cover object-[60%_0%]" sizes="(min-width: 640px) 24rem, 100vw" />
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Título de um lado, conteúdo do outro, separados por fios (sem caixas). */}
-      <div className="mt-16 sm:mt-20">
+      <Secao className="pt-14 sm:pt-20">
+        <div className="justificado max-w-3xl pb-14 text-lg">
+          <Paragrafos texto={apresentacao} />
+        </div>
+
         <Bloco titulo={formacao.titulo}>
-          <p className="leading-relaxed text-texto/85">{formacao.introducao}</p>
-          <ul className="mt-6 grid gap-x-10 sm:grid-cols-2">
-            {formacao.areas.map((area) => (
-              <li key={area} className="border-b border-borda py-3 font-serif text-xl">
-                {area}
-              </li>
+          <p className="justificado">{formacao.introducao}</p>
+          <div className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {[criminal, demais].map((lista) => (
+              <ul key={lista[0]} className="space-y-2 border-l border-fio pl-5">
+                {lista.map((a) => (
+                  <li key={a} className="font-serif text-2xl leading-snug font-medium">
+                    {a}
+                  </li>
+                ))}
+              </ul>
             ))}
-          </ul>
+          </div>
         </Bloco>
 
         <Bloco titulo={institucional.titulo}>
-          <p className="leading-relaxed text-texto/85">{institucional.introducao}</p>
+          <p className="justificado">{institucional.introducao}</p>
           <ul className="mt-6 divide-y divide-borda">
             {institucional.comissoes.map((c) => (
               <li key={c.funcao} className="py-4">
-                <p className="font-serif text-xl">{c.funcao}</p>
-                <p className="mt-1 text-sm text-suave">{c.onde}</p>
+                <p className="font-serif text-2xl leading-snug font-medium">{c.funcao}</p>
+                <p className="mt-1 text-[15px] text-suave">{c.onde}</p>
               </li>
             ))}
           </ul>
         </Bloco>
 
         <Bloco titulo={compromisso.titulo}>
-          <Paragrafos texto={compromisso.texto} />
+          <div className="justificado">
+            <Paragrafos texto={compromisso.texto} />
+          </div>
         </Bloco>
-      </div>
+      </Secao>
 
-      <div className="border-t border-borda pt-14 text-center">
-        <blockquote className="mx-auto max-w-3xl font-serif text-2xl leading-snug italic sm:text-3xl">“{frase}”</blockquote>
-        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-          {whatsapp && (
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" data-medicao="whatsapp-sobre" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-dourado px-6 text-sm font-medium text-sobre-dourado transition-colors hover:bg-dourado/90">
-              <IconeWhatsapp className="size-4" /> Falar no WhatsApp
-            </a>
-          )}
-          <Link href="/areas" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-dourado/60 px-6 text-sm transition-colors hover:border-dourado">
-            Ver as áreas de atuação
-          </Link>
-        </div>
+      {/* A frase dela é o momento forte da página, e abre o caminho para falar. */}
+      <div className="escuro">
+        <Secao className="pt-16 sm:pt-24">
+          <blockquote className="max-w-4xl font-serif text-[2rem] leading-tight font-medium text-balance sm:text-5xl">“{frase}”</blockquote>
+        </Secao>
       </div>
-    </Secao>
-  );
-}
-
-function Bloco({ titulo, children }: { titulo: string; children: React.ReactNode }) {
-  return (
-    <section className="grid gap-6 border-t border-borda py-12 md:grid-cols-[16rem_1fr] md:gap-12">
-      <h2 className="text-3xl leading-tight text-dourado">{titulo}</h2>
-      <div>{children}</div>
-    </section>
+      <Conversa whatsapp={whatsapp} medicao="whatsapp-sobre" />
+    </>
   );
 }

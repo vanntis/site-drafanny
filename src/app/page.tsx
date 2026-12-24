@@ -1,199 +1,97 @@
-import { ArrowRight, ChevronRight, Clock, Landmark } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Secao } from "@/componentes/blocos";
-import { Icone, IconeWhatsapp } from "@/componentes/icones";
-import { Monograma } from "@/componentes/moldura";
-import { AREAS, DIFERENCIAIS, ESCRITORIO, INICIO, SOBRE_RESUMO } from "@/conteudo/site";
+import { Conversa } from "@/componentes/conversa";
+import { FioDePe } from "@/componentes/fio";
+import { IconeWhatsapp } from "@/componentes/icones";
+import { ESCRITORIO, INICIO, PRIMEIRAS_HORAS, QUEM_ATENDE } from "@/conteudo/site";
 import { imagem } from "@/lib/imagens";
 import { linkWhatsapp } from "@/lib/whatsapp";
 
-function Titulo({ sobre, children }: { sobre?: string; children: React.ReactNode }) {
-  return (
-    <div className="flex items-center gap-5">
-      <div className="hidden h-px flex-1 bg-gradient-to-r from-transparent to-dourado/50 sm:block" />
-      <h2 className="text-center text-3xl sm:text-4xl">
-        {children}
-        {sobre && <span className="text-dourado"> {sobre}</span>}
-      </h2>
-      <div className="hidden h-px flex-1 bg-gradient-to-l from-transparent to-dourado/50 sm:block" />
-    </div>
-  );
-}
-
 export default function Inicio() {
   const retrato = imagem("fanny.webp", "fanny.png", "fanny.jpg");
-  const fundo = imagem("fundo.webp", "fundo.jpg");
-  const logo = imagem("logo.webp", "logo.png");
-  const notebook = imagem("notebook.webp", "notebook.jpg");
   const whatsapp = linkWhatsapp(ESCRITORIO.whatsapp, "Olá! Vim pelo site e gostaria de falar com a Dra. Fanny.");
 
   return (
     <>
-      {/* ---------------- Apresentação ---------------- */}
-      <section className="relative overflow-hidden">
-        {fundo && (
-          <div aria-hidden className="absolute inset-y-0 right-0 w-full [mask-image:linear-gradient(to_right,transparent,black_40%)] lg:w-3/4">
-            {/* A foto original tem fundo cinza claro: escurecida e aquecida para virar parte do carvão. */}
-            <Image
-              src={fundo}
-              alt=""
-              fill
-              priority
-              className="object-cover object-[70%_30%] opacity-80 [filter:brightness(0.38)_contrast(1.3)_sepia(0.35)_saturate(0.9)]"
-              sizes="75vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-fundo via-fundo/80 to-fundo/10" />
-            <div className="absolute inset-0 bg-gradient-to-t from-fundo via-transparent to-fundo/60" />
-          </div>
-        )}
-        <div className="relative mx-auto grid w-full max-w-6xl items-end gap-10 px-4 pt-8 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:pt-6">
-          {/* Foto */}
-          <div className="relative order-2 mx-auto aspect-[3/5] w-full max-w-[15rem] sm:max-w-sm lg:order-1">
-            {retrato ? (
-              <div className="absolute inset-0 overflow-hidden rounded-t-[10rem] border border-b-0 border-dourado/30 [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
-                <Image src={retrato} alt={ESCRITORIO.nomeCompleto} fill priority className="object-cover object-[50%_0%] [filter:brightness(0.92)_contrast(1.05)]" sizes="(min-width: 640px) 24rem, 15rem" />
-                {/* Escurece levemente as bordas para o fundo do tribunal não competir com ela. */}
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_55%_35%,transparent_45%,rgb(21_21_21/0.55)_100%)]" />
-              </div>
-            ) : (
-              <div className="flex h-full flex-col items-center justify-center rounded-t-[10rem] border border-b-0 border-dourado/25 bg-gradient-to-b from-cartao to-transparent">
-                <Monograma grande />
-                <p className="mt-8 text-xs tracking-[0.2em] text-suave uppercase">Foto da Dra. Fanny</p>
-              </div>
-            )}
-            <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-fundo to-transparent" />
-          </div>
-
-          {/* Texto */}
-          <div className="order-1 text-center lg:order-2">
-            {logo ? (
-              // O logo já traz o nome e "Advogada": ele é o título da página.
-              <h1 className="flex justify-center">
-                <Image src={logo} alt={`${ESCRITORIO.nome}, ${ESCRITORIO.especialidade}`} width={900} height={502} priority className="h-auto w-full max-w-[17rem] sm:max-w-md" />
-                <span className="sr-only"> no {ESCRITORIO.bairro}/{ESCRITORIO.uf}</span>
-              </h1>
-            ) : (
-              <>
-                <div className="flex justify-center">
-                  <Monograma grande />
-                </div>
-                <h1 className="mt-8 font-serif text-5xl tracking-wide sm:text-6xl">{ESCRITORIO.nome.toUpperCase()}</h1>
-                <div className="mt-3 flex items-center justify-center gap-4">
-                  <span className="h-px w-10 bg-dourado/60" />
-                  <span className="text-xs tracking-[0.42em] text-dourado uppercase sm:text-sm">{ESCRITORIO.especialidade}</span>
-                  <span className="h-px w-10 bg-dourado/60" />
-                </div>
-              </>
-            )}
-            <p className="mx-auto mt-6 max-w-lg font-serif text-xl leading-snug text-texto/90 italic sm:mt-8 sm:text-2xl">{INICIO.chamada}</p>
-
-            <div className="mt-6 flex flex-col items-center justify-center gap-4 sm:mt-10 sm:flex-row">
-              <span className="inline-flex items-center gap-2 rounded-xl border border-dourado/40 bg-dourado/5 px-4 py-2 text-xs whitespace-nowrap sm:py-3 sm:text-sm text-dourado">
-                <Clock className="size-4" /> {INICIO.selo}
-              </span>
-              <span className="hidden max-w-xs items-center gap-3 text-left text-xs leading-relaxed text-suave sm:inline-flex sm:border-l sm:border-borda sm:pl-4">
-                <Landmark className="size-5 shrink-0 text-dourado" strokeWidth={1.4} />
-                Atuação em delegacia, audiência de custódia, inquérito, processo e Tribunal do Júri.
-              </span>
+      {/* Abertura: a pessoa primeiro. No celular o rosto vem antes do nome.
+          A altura da foto segue a largura: assim o rosto aparece inteiro em qualquer tela. */}
+      <section className="escuro overflow-hidden">
+        <div className="mx-auto grid w-full max-w-6xl sm:grid-cols-[minmax(0,1fr)_15rem] sm:gap-8 sm:px-6 md:grid-cols-[minmax(0,1fr)_18rem] md:gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16">
+          {retrato && (
+            <div className="relative aspect-[20/19] w-full sm:order-2 sm:aspect-auto sm:min-h-[30rem] md:min-h-[32rem] lg:min-h-[36rem]">
+              <Image src={retrato} alt={ESCRITORIO.nomeCompleto} fill priority className="object-cover object-[60%_0%]" sizes="(min-width: 640px) 24rem, 100vw" />
+              <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-fundo to-transparent sm:hidden" />
             </div>
-
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
+          )}
+          <div className="relative -mt-10 px-5 pb-12 sm:mt-0 sm:flex sm:flex-col sm:justify-center sm:px-0 sm:py-12">
+            <h1>
+              <span className="block text-[clamp(3.25rem,15vw,4.5rem)] leading-[0.95] sm:text-[4rem] md:text-[4.25rem] lg:text-[5.25rem] xl:text-[6.25rem]">{ESCRITORIO.nome}</span>
+              <span className="mt-3 block text-2xl text-dourado sm:text-3xl">
+                {ESCRITORIO.especialidade} no {ESCRITORIO.regiao}
+              </span>
+            </h1>
+            <p className="mt-6 max-w-md text-lg text-texto/90 lg:mt-8">{INICIO.chamada}</p>
+            <div className="mt-7 flex flex-col items-start gap-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-9 lg:mt-9">
               {whatsapp && (
-                <a
-                  href={whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-medicao="whatsapp-inicio"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-dourado px-6 text-sm font-medium tracking-wide text-sobre-dourado transition-colors hover:bg-dourado/90"
-                >
-                  <IconeWhatsapp className="size-4" /> Falar no WhatsApp
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" data-medicao="whatsapp-inicio" className="botao max-sm:w-full">
+                  <IconeWhatsapp className="size-5" /> Falar no WhatsApp
                 </a>
               )}
-              <Link href="/contato" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-dourado/60 px-6 text-sm transition-colors hover:border-dourado">
-                Enviar mensagem <ArrowRight className="size-4" />
-              </Link>
+              <a href="#momento" className="ligacao py-1">
+                Entenda o que acontece agora
+              </a>
             </div>
+            <p className="mt-9 text-[15px] text-suave lg:mt-14">
+              {ESCRITORIO.oab} · {ESCRITORIO.horario}
+            </p>
           </div>
         </div>
-        <div aria-hidden className="relative h-px w-full bg-gradient-to-r from-transparent via-dourado/60 to-transparent" />
       </section>
 
-      {/* ---------------- Áreas de atuação ---------------- */}
-      <section className="faixa">
-        <Secao className="py-20">
-          <Titulo sobre="no Direito Criminal">Áreas de Atuação</Titulo>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {AREAS.map((a) => (
-              <Link key={a.slug} href={`/areas/${a.slug}`} className="group rounded-2xl border border-borda bg-cartao/70 p-6 transition-colors hover:border-dourado/40">
-                <Icone nome={a.icone} className="size-8 text-dourado" />
-                <h3 className="mt-5 font-serif text-xl transition-colors group-hover:text-dourado">{a.titulo}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-suave">{a.texto}</p>
-              </Link>
-            ))}
-            <Link href="/contato" className="flex flex-col justify-between rounded-2xl border border-dourado/30 bg-dourado/5 p-6 transition-colors hover:border-dourado/60">
-              <p className="font-serif text-xl text-dourado">Não encontrou o seu caso?</p>
-              <span className="mt-6 inline-flex items-center gap-1 text-sm">
-                Conte o que aconteceu <ChevronRight className="size-4" />
-              </span>
-            </Link>
-          </div>
-        </Secao>
-      </section>
-
-      {/* ---------------- Sobre a advogada ---------------- */}
-      <Secao className="py-20">
-        <div className="grid gap-12 md:grid-cols-[1fr_auto_1fr] md:items-center">
-          <div>
-            <h2 className="text-4xl text-dourado">Sobre a Advogada</h2>
-            <p className="mt-6 font-serif text-xl">{ESCRITORIO.nomeCompleto}</p>
-            <p className="text-sm tracking-wide text-suave">{ESCRITORIO.oab}</p>
-            <p className="mt-5 max-w-md leading-relaxed text-texto/85">{SOBRE_RESUMO}</p>
-            <Link
-              href="/sobre"
-              className="mt-8 inline-flex h-11 items-center gap-2 rounded-full border border-dourado/50 px-6 text-sm text-dourado transition-colors hover:bg-dourado hover:text-sobre-dourado"
-            >
-              Conheça a trajetória <ChevronRight className="size-4" />
-            </Link>
-          </div>
-          <div aria-hidden className="hidden h-56 w-px bg-gradient-to-b from-transparent via-dourado/50 to-transparent md:block" />
-          <ul className="space-y-6">
-            {DIFERENCIAIS.map((d) => (
-              <li key={d.titulo} className="flex items-center gap-4">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-dourado/40">
-                  <Icone nome={d.icone} className="size-5 text-dourado" />
-                </span>
-                <span className="text-lg">{d.titulo}</span>
-              </li>
-            ))}
-          </ul>
+      <Secao id="momento" className="scroll-mt-20 pt-16 pb-14 sm:pt-24 sm:pb-20">
+        <h2 className="text-4xl sm:text-5xl">{INICIO.momento}</h2>
+        <p className="mt-4 max-w-2xl text-suave">{INICIO.momentoAjuda}</p>
+        <div className="mt-10">
+          <FioDePe modo="situacao" />
         </div>
       </Secao>
 
-      {/* ---------------- Chamada final ---------------- */}
-      <section className="relative overflow-hidden border-t border-borda/60">
-        {notebook && (
-          <div aria-hidden className="absolute inset-0">
-            {/* Escurecida e levemente desfocada: dá clima sem que a tela do notebook chame atenção. */}
-            <Image src={notebook} alt="" fill className="scale-105 object-cover object-[30%_60%] [filter:blur(6px)_brightness(0.28)_saturate(0.7)]" sizes="100vw" />
-            <div className="absolute inset-0 bg-gradient-to-b from-fundo/70 via-fundo/30 to-fundo/80" />
-          </div>
-        )}
-        <Secao className="relative flex flex-col items-center gap-6 py-24 text-center">
-          <p className="font-serif text-3xl">Precisa de orientação sobre um caso criminal?</p>
-          <p className="max-w-lg text-suave">Conte o que aconteceu. As informações são tratadas com sigilo profissional.</p>
-          <div className="flex flex-wrap justify-center gap-3">
-            {whatsapp && (
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer" data-medicao="whatsapp-final" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-dourado px-6 text-sm font-medium text-sobre-dourado transition-colors hover:bg-dourado/90">
-                <IconeWhatsapp className="size-4" /> {ESCRITORIO.whatsappExibicao}
-              </a>
-            )}
-            <Link href="/contato" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-dourado/60 px-6 text-sm transition-colors hover:border-dourado">
-              Formulário de contato
+      <Secao>
+        <div className="border-t border-borda pt-16 pb-16 sm:pt-20 sm:pb-24">
+          <h2 className="max-w-4xl text-4xl sm:text-5xl">{PRIMEIRAS_HORAS.titulo}</h2>
+          <dl className="mt-12 grid gap-x-16 gap-y-10 md:grid-cols-2">
+            {PRIMEIRAS_HORAS.passos.map((p) => (
+              <div key={p.titulo}>
+                <dt className="font-serif text-[1.7rem] leading-tight font-medium">{p.titulo}</dt>
+                <dd className="mt-2 max-w-md text-suave">{p.texto}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </Secao>
+
+      <Secao>
+        <div className="grid gap-10 border-t border-borda pt-16 pb-20 sm:pt-20 sm:pb-28 md:grid-cols-[17rem_minmax(0,1fr)] md:gap-16">
+          <div>
+            <h2 className="text-4xl sm:text-5xl">Quem atende</h2>
+            <p className="mt-5">{ESCRITORIO.nomeCompleto}</p>
+            <Link href="/sobre" className="ligacao mt-6 inline-block py-1 text-dourado">
+              Conheça a trajetória
             </Link>
           </div>
-        </Secao>
-      </section>
+          <dl className="divide-y divide-borda">
+            {QUEM_ATENDE.map((q) => (
+              <div key={q.titulo} className="grid gap-x-10 gap-y-1 py-6 first:pt-0 last:pb-0 sm:grid-cols-[12rem_minmax(0,1fr)]">
+                <dt className="font-serif text-2xl leading-8 font-medium">{q.titulo}</dt>
+                <dd className="sm:pt-0.5">{q.texto}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </Secao>
+
+      <Conversa whatsapp={whatsapp} medicao="whatsapp-final" />
     </>
   );
 }

@@ -4,8 +4,8 @@ import { ESCRITORIO, REDES } from "@/conteudo/site";
 /** Endereço oficial do site. */
 export const SITE = "https://fannyoliveiradv.com.br";
 
-/** "Guará/DF": usado nos títulos para o Google entender a região. */
-export const REGIAO = `${ESCRITORIO.bairro}/${ESCRITORIO.uf}`;
+/** Onde ela atende: usado nos títulos para o Google entender a região. */
+export const REGIAO = ESCRITORIO.regiao;
 
 /**
  * Título, descrição, endereço oficial (canonical) e cartão de
@@ -62,8 +62,8 @@ export function fichaGoogle() {
       addressCountry: "BR",
     },
     areaServed: [
-      { "@type": "Place", name: `${ESCRITORIO.bairro}, Brasília - ${ESCRITORIO.uf}` },
       { "@type": "AdministrativeArea", name: "Distrito Federal" },
+      { "@type": "Place", name: "Entorno do Distrito Federal" },
     ],
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",

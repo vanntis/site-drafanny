@@ -2,11 +2,10 @@ Coloque aqui as imagens do site, com estes nomes exatos
 (pode ser .webp, .jpg ou .png; o site usa primeiro a .webp, que é mais leve):
 
   fanny        Foto profissional da Dra. Fanny (retrato vertical)
-  logo         Logo completo com fundo transparente (título da página inicial)
-  logo-marca   Só o "FO" com a balança (cabeçalho e rodapé)
-  fundo        Imagem de fundo da apresentação
-  notebook     Fundo da chamada final da página inicial (escurecido e desfocado)
+  logo-marca   O "FO" com a balança do logo dela (cabeçalho e rodapé). Não alterar sem a aprovação dela.
   sobre        Foto para a página "Sobre" (opcional; sem ela, usa a foto "fanny")
+
+Guardadas da versão anterior, sem uso no site: logo, fundo, notebook.
 
 Basta colocar o arquivo nesta pasta: ele aparece no site sozinho.
 Mantenha cada imagem leve (de preferência até 200 KB). Para converter para .webp,
